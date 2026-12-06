@@ -27,26 +27,35 @@
     <section id="step-intro" class="screen active" aria-label="实验说明与知情同意">
       <div class="scroll-page">
         <div class="badge-pill">人机交互课程研究 · 匿名实验</div>
-        <h1 class="page-title">短视频“探索模式”体验研究</h1>
+        <h1 class="page-title">短视频探索模式体验研究</h1>
         <p class="lead-text">
-          您好！本研究旨在了解不同“探索模式”页面形态与内容呈现方式下的短视频浏览体验。
+          您好！本研究旨在了解不同探索页面形态与内容呈现方式下的短视频浏览体验。
         </p>
 
         <div class="info-card">
-          <h2>体验流程（约 6–8 分钟）</h2>
+          <h2>体验流程（约 7–9 分钟）</h2>
           <ol class="step-list">
-            <li><strong>填写简短基本信息</strong>：包含平时刷短视频习惯与最常看的 1–3 类内容（约 1 分钟）。</li>
-            <li><strong>依次体验 3 个探索版本</strong>：您将分别体验「版本一」「版本二」「版本三」（均为真实可播短视频，含声音），并在每轮结束后填写 5 道简短评分。</li>
-            <li id="intro-step-3-static"><strong>提交到收集表</strong>：最后选出排序并点击提交按钮，跳转至飞书收集表确认提交（数据会自动填好）。</li>
+            <li><strong>填写简短基本信息</strong>：包含日常刷短视频习惯与最常看的 1–3 类内容（约 1 分钟）。</li>
+            <li><strong>依次体验 3 个探索版本</strong>：您将分别体验版本一、版本二、版本三（均为真实可播短视频，含声音），每轮后填写 8 道简短体验题。</li>
+            <li id="intro-step-3-static"><strong>提交到收集表</strong>：最后完成排序与原因勾选并点击提交，跳转至飞书收集表确认提交（数据会自动填好）。</li>
           </ol>
         </div>
 
         <div class="info-card">
-          <h2>隐私声明与退出提示</h2>
+          <h2>怎么逛最真实</h2>
           <ul class="bullet-list">
-            <li>全程<strong>完全匿名</strong>，不收集姓名、手机号或任何真实平台账号信息，数据仅用于学术课程分析。</li>
-            <li>实验中所有浏览、点赞与点击均为模拟“探索模式”，<strong>不会影响您真实短视频账号的主推荐偏好</strong>。</li>
-            <li>浏览任何一版时，如果觉得实在刷不下去，您都可以<strong>随时点击右上角「切回正常推荐」</strong>提前结束该轮并评分，无需勉强。</li>
+            <li><strong>代入平时放松状态</strong>：想象睡前或休息时刷腻了常规推荐，想点进探索页换换口味、随便逛逛，不用硬着头皮刷完。</li>
+            <li><strong>双列封面先挑再看</strong>：遇到双列瀑布流时，看到吸引您的封面和标题就点进去看几秒真视频；不感兴趣的直接滑走。</li>
+            <li><strong>顺手点赞或看热评</strong>：遇到喜欢的视频可以顺手点赞或收藏，也可以打开评论区看热评、点评论赞或发句评论。</li>
+            <li><strong>随时切回正常推荐</strong>：任何一版如果觉得总刷不到想看的、实在刷不下去，点击右上角「切回正常推荐」即可结束本轮并评分。</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h2>隐私声明</h2>
+          <ul class="bullet-list">
+            <li>全程<strong>完全匿名</strong>，不收集姓名、手机号或真实平台账号信息，数据仅用于学术课程分析。</li>
+            <li>实验中的浏览、点赞与评论操作均为模拟探索体验，<strong>不会影响您真实短视频账号的主推荐偏好</strong>。</li>
           </ul>
         </div>
 
@@ -101,17 +110,52 @@
         </div>
 
         <div class="form-group">
-          <div class="form-label">4. 您是否曾尝试关闭过平台的“个性化推荐”功能？</div>
+          <div class="form-label">4. 您是否曾尝试关闭过短视频平台的个性化推荐功能？</div>
           <div class="chip-grid" data-field="ever_disabled_rec">
-            <button type="button" class="chip" data-value="是">是，关闭过</button>
-            <button type="button" class="chip" data-value="否">否，没关过</button>
-            <button type="button" class="chip" data-value="不清楚">不清楚</button>
+            <button type="button" class="chip" data-value="关过，但不好用又开回去了">关过，但不好用又开回去了</button>
+            <button type="button" class="chip" data-value="关过，目前仍偶尔或经常关闭">关过，目前仍偶尔或经常关闭</button>
+            <button type="button" class="chip" data-value="知道有这功能，但没关过">知道有这功能，但没关过</button>
+            <button type="button" class="chip" data-value="不清楚/没注意过">不清楚/没注意过</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">5. 平时刷短视频时，我常觉得推荐内容来回都是那几类，容易看腻。</div>
+          <div class="likert-row" data-likert-field="b1_fatigue">
+            <button type="button" class="likert-btn" data-score="1">1</button>
+            <button type="button" class="likert-btn" data-score="2">2</button>
+            <button type="button" class="likert-btn" data-score="3">3</button>
+            <button type="button" class="likert-btn" data-score="4">4</button>
+            <button type="button" class="likert-btn" data-score="5">5</button>
+            <button type="button" class="likert-btn" data-score="6">6</button>
+            <button type="button" class="likert-btn" data-score="7">7</button>
+          </div>
+          <div class="likert-anchors">
+            <span>1 = 非常不同意</span>
+            <span>7 = 非常同意</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">6. 刷短视频换口味时，我希望能看到平时很少接触的新领域内容。</div>
+          <div class="likert-row" data-likert-field="b2_openness">
+            <button type="button" class="likert-btn" data-score="1">1</button>
+            <button type="button" class="likert-btn" data-score="2">2</button>
+            <button type="button" class="likert-btn" data-score="3">3</button>
+            <button type="button" class="likert-btn" data-score="4">4</button>
+            <button type="button" class="likert-btn" data-score="5">5</button>
+            <button type="button" class="likert-btn" data-score="6">6</button>
+            <button type="button" class="likert-btn" data-score="7">7</button>
+          </div>
+          <div class="likert-anchors">
+            <span>1 = 非常不同意</span>
+            <span>7 = 非常同意</span>
           </div>
         </div>
 
         <div class="form-group">
           <div class="form-label-row">
-            <span class="form-label">5. 您平时最常刷的 1–3 类内容</span>
+            <span class="form-label">7. 您平时最常刷的 1–3 类内容</span>
             <span id="fav-counter" class="fav-counter">已选 0 / 3</span>
           </div>
           <p class="form-hint">请结合日常习惯勾选最常看的内容领域（至少 1 项，最多 3 项）</p>
@@ -176,10 +220,14 @@
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
               </button>
             </div>
-            <div class="drawer-body">
+            <div class="drawer-body" id="drawer-body">
               <div id="drawer-summary" class="drawer-summary-box"></div>
               <div class="comments-heading">热门评论</div>
               <div id="drawer-comments-list" class="comments-list"></div>
+            </div>
+            <div class="comment-composer">
+              <input id="drawer-comment-input" class="comment-input" type="text" maxlength="80" placeholder="写下你的想法（仅本次本地展示）..." autocomplete="off" />
+              <button id="btn-drawer-comment-send" class="comment-send-btn" type="button">发送</button>
             </div>
           </div>
         </div>
@@ -257,6 +305,10 @@
 
             <div class="detail-comments-section">
               <div id="detail-comments-heading" class="comments-heading">热门评论</div>
+              <div class="comment-composer comment-composer-inline">
+                <input id="detail-comment-input" class="comment-input" type="text" maxlength="80" placeholder="写下你的想法（仅本次本地展示）..." autocomplete="off" />
+                <button id="btn-detail-comment-send" class="comment-send-btn" type="button">发送</button>
+              </div>
               <div id="detail-comments-list" class="comments-list"></div>
             </div>
           </div>
@@ -336,6 +388,38 @@
         </div>
 
         <div class="form-group">
+          <div class="form-label-row">
+            <span id="top1-reasons-label" class="form-label">您把第 1 名排在最前的主要原因</span>
+            <span id="top1-reasons-counter" class="fav-counter">已选 0 / 3</span>
+          </div>
+          <p class="form-hint">请选择 1 至 3 项最贴合您真实感受的原因</p>
+          <div id="top1-reasons-grid" class="chip-grid wrap-chips">
+            <button type="button" class="chip" data-code="cover_fast">看封面就能快速挑想看的</button>
+            <button type="button" class="chip" data-code="diverse_nodrama">类型丰富，不会被段子刷屏</button>
+            <button type="button" class="chip" data-code="high_quality">视频整体质量高、有看点</button>
+            <button type="button" class="chip" data-code="serendipity">能偶遇平时很少刷到的新领域</button>
+            <button type="button" class="chip" data-code="fullscreen_easy">全屏直接开播，不用反复点进退出</button>
+            <button type="button" class="chip" data-code="effortless_switch">整体逛起来轻松省力</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label-row">
+            <span id="rank3-reasons-label" class="form-label">您把第 3 名排在最后的主要原因</span>
+            <span id="rank3-reasons-counter" class="fav-counter">已选 0 / 2</span>
+          </div>
+          <p class="form-hint">请选择 1 至 2 项最影响您体验的原因</p>
+          <div id="rank3-reasons-grid" class="chip-grid wrap-chips">
+            <button type="button" class="chip" data-code="too_many_skits">搞笑段子或同质内容太多</button>
+            <button type="button" class="chip" data-code="blind_swipe_tired">只能一条条盲划试错，很累</button>
+            <button type="button" class="chip" data-code="low_cover_appeal">封面和标题不够吸引，难挑想看的</button>
+            <button type="button" class="chip" data-code="click_trouble">来回点进详情、退出列表太麻烦</button>
+            <button type="button" class="chip" data-code="unfamiliar_mismatch">推荐领域太陌生，不太合胃口</button>
+            <button type="button" class="chip" data-code="lack_highlights">整体质量平淡，缺少亮点</button>
+          </div>
+        </div>
+
+        <div class="form-group">
           <label class="form-label" for="open-feedback">开放反馈（选填）</label>
           <textarea
             id="open-feedback"
@@ -399,6 +483,43 @@
         <p id="done-footer-note" class="muted-note">本实验不会对您的真实短视频账号推荐偏好产生任何影响。</p>
       </div>
     </section>
+
+    <!-- 1-time Guide Modal right before Round 1 -->
+    <div id="round-guide-modal" class="confirm-backdrop hidden" role="dialog" aria-modal="true" aria-label="探索体验小提示">
+      <div class="confirm-dialog guide-dialog">
+        <div class="guide-badge">版本一即将开始</div>
+        <h3 class="confirm-title">按平时刷手机的感觉随便逛</h3>
+        <p class="confirm-desc">
+          想象现在是睡前或休息时间，想点进探索页换换口味，顺着自己的真实兴趣逛就好：
+        </p>
+        <ul class="guide-steps">
+          <li>
+            <span class="guide-num">1</span>
+            <div>
+              <strong>双列封面看上再点开</strong>
+              <p>遇到双列瀑布流时，挑感兴趣的封面点进去看几秒真视频；不感兴趣的直接滑过。</p>
+            </div>
+          </li>
+          <li>
+            <span class="guide-num">2</span>
+            <div>
+              <strong>顺手点赞、收藏或看热评</strong>
+              <p>遇到喜欢的视频可顺手点赞收藏，也可以点开评论区给热评点赞或发句评论。</p>
+            </div>
+          </li>
+          <li>
+            <span class="guide-num">3</span>
+            <div>
+              <strong>刷不下去随时切走</strong>
+              <p>无论哪一版，觉得无聊或看不下去随时点右上角「切回正常推荐」即可结束本轮并评分。</p>
+            </div>
+          </li>
+        </ul>
+        <button id="btn-round-guide-start" class="btn-primary" type="button">
+          开始体验版本一
+        </button>
+      </div>
+    </div>
 
   </div>
 

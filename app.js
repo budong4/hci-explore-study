@@ -11,36 +11,71 @@
   var LATIN_ORDERS = ['ABC', 'ACB', 'BAC', 'BCA', 'CAB', 'CBA'];
   var ROUND_LABELS = ['版本一', '版本二', '版本三'];
   var UNLOCK_SECONDS = 60;
-  var UNLOCK_EXPOSED = 8;
-  var SESSION_STORAGE_KEY = 'hci_v2_session_state';
+  var UNLOCK_EXPOSED = 10;
+  var SESSION_STORAGE_KEY = 'hci_v3_session_state';
   var GUARD_TOAST_TEXT =
     '实验进行中，已拦截侧滑防误退；如需提前结束当前版本请点右上角「切回正常推荐」';
+  var AVATAR_PALETTE = [
+    '#e11d48',
+    '#2563eb',
+    '#7c3aed',
+    '#0891b2',
+    '#059669',
+    '#d97706',
+    '#dc2626',
+    '#4f46e5'
+  ];
 
   var LIKERT_ITEMS = [
     {
-      key: 'q1_quality',
-      title: '1. 内容质量与有趣度',
-      desc: '我觉得这一版刷到的视频整体有质量、有意思'
+      key: 'q1_ease',
+      construct: '筛选体验',
+      title: '1. 快速锁定目标',
+      desc: '在这一版里，我能很快挑出想看的视频，不用费劲逐条试错'
     },
     {
-      key: 'q2_novelty',
-      title: '2. 探索新鲜感',
-      desc: '这一版让我看到了平时很少刷到的新领域内容'
+      key: 'q2_annoyance',
+      construct: '筛选体验',
+      reverse: true,
+      reverseTag: '反向题 · 请留意方向',
+      title: '2. 频繁撞见无聊内容',
+      desc: '刷这一版时，我经常被迫看到完全提不起兴趣的视频，让人有点烦躁'
     },
     {
-      key: 'q3_ease',
-      title: '3. 筛选轻松度',
-      desc: '这一版挑到想看的内容很轻松，不会一直撞见无聊视频而烦躁'
+      key: 'q3_quality',
+      construct: '内容质量',
+      title: '3. 内容制作水准',
+      desc: '这一版推送的视频整体制作精良、有看点，不像凑数的低质视频'
     },
     {
-      key: 'q4_reuse',
-      title: '4. 持续使用意愿',
-      desc: '以后刷腻了想换口味时，我愿意用这一版探索模式'
+      key: 'q4_appeal',
+      construct: '内容质量',
+      title: '4. 观看与互动吸引力',
+      desc: '这一版里有不少真正勾起我兴趣、让我愿意停下来看完或点赞的视频'
     },
     {
-      key: 'q5_satisfaction',
-      title: '5. 整体满意度',
-      desc: '总体上我对这一版的体验感到满意'
+      key: 'q5_diversity',
+      construct: '多元与惊喜',
+      title: '5. 题材丰富多元',
+      desc: '这一版的视频类型丰富多样，没有被单一套路（如搞笑段子）刷屏'
+    },
+    {
+      key: 'q6_serendipity',
+      construct: '多元与惊喜',
+      title: '6. 意外发现惊喜',
+      desc: '这一版让我偶遇了平时很少刷到、但点开后意外觉得很有意思的新领域内容'
+    },
+    {
+      key: 'q7_decocoon',
+      construct: '破茧与意愿',
+      title: '7. 跳出推荐局限',
+      desc: '我觉得这一版能真正帮我走出日常的同质化推荐、拓宽眼界'
+    },
+    {
+      key: 'q8_reuse',
+      construct: '破茧与意愿',
+      title: '8. 持续使用与满意',
+      desc: '如果常用短视频软件提供这一版探索模式，刷腻时我愿意经常切过来用，整体体验令我满意'
     }
   ];
 
@@ -57,9 +92,12 @@
       gender: '',
       grade_role: '',
       daily_hours: '',
-      ever_disabled_rec: ''
+      ever_disabled_rec: '',
+      b1_fatigue: 0,
+      b2_openness: 0
     },
     baselineFavorites: [],
+    roundGuideSeen: false,
     roundsPlan: [],
     activeRoundIdx: 0,
     completedRounds: [],
@@ -69,6 +107,8 @@
       rank_2: '',
       rank_3: ''
     },
+    top1Reasons: [],
+    rank3Reasons: [],
     openFeedback: '',
     doneData: null,
     round: null
@@ -82,6 +122,7 @@
   var singleObserver = null;
   var toastTimer = null;
   var wheelLockUntil = 0;
+  var localCommentSeq = 0;
 
   var audioUnlocked = false;
   var globalMuted = false;
@@ -294,6 +335,10 @@
       }
       isPopHandling = true;
       try {
+        if ($('round-guide-modal') && !$('round-guide-modal').classList.contains('hidden')) {
+          closeRoundGuideModal(true);
+          return;
+        }
         if (!$('exit-confirm-modal').classList.contains('hidden')) {
           closeExitConfirmModal(true);
           return;
@@ -375,6 +420,10 @@
         likedIds: r.likedIds.slice(),
         favoritedIds: r.favoritedIds.slice(),
         detailOpensCount: r.detailOpensCount,
+        commentActionsCount: r.commentActionsCount || 0,
+        nudgeShown: Boolean(r.nudgeShown),
+        likedCommentsMap: r.likedCommentsMap || {},
+        localCommentsByVideo: r.localCommentsByVideo || {},
         dwellMsByVideo: r.dwellMsByVideo,
         activeElapsedMs: r.activeElapsedMs,
         finishUnlocked: r.finishUnlocked,
@@ -384,7 +433,7 @@
     }
 
     var payload = {
-      v: 2,
+      v: 3,
       urlQuery: window.location.search || '',
       currentStep: state.currentStep,
       sessionId: state.sessionId,
@@ -396,12 +445,15 @@
       catalogList: catalogList,
       demographics: state.demographics,
       baselineFavorites: state.baselineFavorites,
+      roundGuideSeen: Boolean(state.roundGuideSeen),
       roundsPlanCompact: roundPlansCompact,
       activeRoundIdx: state.activeRoundIdx,
       completedRounds: state.completedRounds,
       pendingRoundMetrics: state.pendingRoundMetrics,
       currentRatings: currentRatings,
       ranking: state.ranking,
+      top1Reasons: state.top1Reasons.slice(),
+      rank3Reasons: state.rank3Reasons.slice(),
       openFeedback: $('open-feedback') ? $('open-feedback').value : state.openFeedback,
       doneData: state.doneData,
       roundSnapshot: roundSnapshot
@@ -433,7 +485,7 @@
     } catch (err) {
       return false;
     }
-    if (!saved || saved.v !== 2 || !saved.sessionId || !saved.roundsPlanCompact || saved.roundsPlanCompact.length !== 3) {
+    if (!saved || saved.v !== 3 || !saved.sessionId || !saved.roundsPlanCompact || saved.roundsPlanCompact.length !== 3) {
       return false;
     }
 
@@ -484,16 +536,25 @@
       gender: '',
       grade_role: '',
       daily_hours: '',
-      ever_disabled_rec: ''
+      ever_disabled_rec: '',
+      b1_fatigue: 0,
+      b2_openness: 0
     };
     state.baselineFavorites = saved.baselineFavorites || [];
+    state.roundGuideSeen = Boolean(saved.roundGuideSeen);
     state.activeRoundIdx = saved.activeRoundIdx || 0;
     state.completedRounds = saved.completedRounds || [];
     state.pendingRoundMetrics = saved.pendingRoundMetrics || null;
     state.ranking = saved.ranking || { rank_1: '', rank_2: '', rank_3: '' };
+    state.top1Reasons = Array.isArray(saved.top1Reasons) ? saved.top1Reasons.slice() : [];
+    state.rank3Reasons = Array.isArray(saved.rank3Reasons) ? saved.rank3Reasons.slice() : [];
     state.openFeedback = saved.openFeedback || '';
     state.doneData = saved.doneData || null;
     currentRatings = saved.currentRatings || {};
+
+    if ($('round-guide-modal')) {
+      $('round-guide-modal').classList.add('hidden');
+    }
 
     try {
       history.replaceState({ hci: 'guard-root', seq: 0 }, '', window.location.href);
@@ -1113,6 +1174,30 @@
     return 'HCI1:' + btoa(unescape(encodeURIComponent(jsonStr)));
   }
 
+  function encodePoolBitmask(idList, pool) {
+    var prefix =
+      pool === 'hot_1'
+        ? 'h1_'
+        : pool === 'hot_2'
+          ? 'h2_'
+          : pool === 'balanced'
+            ? 'b_'
+            : '';
+    var mask = 0;
+    if (!Array.isArray(idList)) return '0';
+    for (var i = 0; i < idList.length; i++) {
+      var vid = String(idList[i] || '').trim();
+      if (!vid) continue;
+      if (prefix && vid.indexOf(prefix) !== 0) continue;
+      var numStr = prefix ? vid.slice(prefix.length) : vid.split('_').pop();
+      var num = parseInt(numStr, 10);
+      if (!isNaN(num) && num >= 1 && num <= 24) {
+        mask = (mask | (1 << (num - 1))) >>> 0;
+      }
+    }
+    return (mask >>> 0).toString(16);
+  }
+
   function resolveSessionOrder() {
     var search = window.location.search || '';
     var params = typeof URLSearchParams !== 'undefined' ? new URLSearchParams(search) : null;
@@ -1140,42 +1225,179 @@
     };
   }
 
-  function renderCommentsInto(container, comments) {
+  function getCommentAvatarColor(name) {
+    var s = String(name || '');
+    if (s === '我（匿名参与者）') return '#fe2c55';
+    var h = 0;
+    for (var i = 0; i < s.length; i++) {
+      h = (h * 31 + s.charCodeAt(i)) % 1000003;
+    }
+    return AVATAR_PALETTE[Math.abs(h) % AVATAR_PALETTE.length];
+  }
+
+  function renderCommentsForVideo(container, video) {
     container.innerHTML = '';
-    if (!comments || comments.length === 0) {
+    if (!video) return;
+    var r = state.round;
+    var localList =
+      r && r.localCommentsByVideo && Array.isArray(r.localCommentsByVideo[video.id])
+        ? r.localCommentsByVideo[video.id]
+        : [];
+    var sampleList = Array.isArray(video.sample_comments) ? video.sample_comments : [];
+
+    var combined = [];
+    for (var l = 0; l < localList.length; l++) {
+      combined.push({
+        comment: localList[l],
+        key: video.id + '::' + (localList[l]._localId || 'loc_' + l)
+      });
+    }
+    for (var i = 0; i < sampleList.length; i++) {
+      combined.push({
+        comment: sampleList[i],
+        key: video.id + '::orig_' + i
+      });
+    }
+
+    if (combined.length === 0) {
       var empty = document.createElement('div');
       empty.className = 'muted-note';
       empty.textContent = '暂无评论';
       container.appendChild(empty);
       return;
     }
-    for (var i = 0; i < comments.length; i++) {
-      var c = comments[i];
-      var item = document.createElement('div');
-      item.className = 'comment-item';
 
-      var head = document.createElement('div');
-      head.className = 'comment-head';
+    for (var k = 0; k < combined.length; k++) {
+      (function (entry) {
+        var c = entry.comment || {};
+        var commentKey = entry.key;
+        var isLiked = Boolean(r && r.likedCommentsMap && r.likedCommentsMap[commentKey]);
+        var baseLikes = Number(c.likes !== undefined ? c.likes : 0) || 0;
 
-      var userSpan = document.createElement('span');
-      userSpan.className = 'comment-user';
-      userSpan.textContent = c.user || '网友';
+        var item = document.createElement('div');
+        item.className = 'comment-item';
 
-      var likesSpan = document.createElement('span');
-      likesSpan.className = 'comment-likes';
-      likesSpan.innerHTML = svgIcon('heart-solid', 11) + '<span>' + String(c.likes !== undefined ? c.likes : 0) + '</span>';
+        var avatar = document.createElement('span');
+        avatar.className = 'avatar-dot comment-avatar';
+        var userName = c.user || '网友';
+        avatar.style.backgroundColor = getCommentAvatarColor(userName);
+        avatar.textContent = userName.slice(0, 1);
 
-      head.appendChild(userSpan);
-      head.appendChild(likesSpan);
+        var main = document.createElement('div');
+        main.className = 'comment-main';
 
-      var textDiv = document.createElement('div');
-      textDiv.className = 'comment-text';
-      textDiv.textContent = c.text || '';
+        var head = document.createElement('div');
+        head.className = 'comment-head';
 
-      item.appendChild(head);
-      item.appendChild(textDiv);
-      container.appendChild(item);
+        var meta = document.createElement('div');
+        meta.className = 'comment-meta';
+
+        var userSpan = document.createElement('span');
+        userSpan.className = 'comment-user';
+        userSpan.textContent = userName;
+        meta.appendChild(userSpan);
+
+        if (c.time_tag) {
+          var timeSpan = document.createElement('span');
+          timeSpan.className = 'comment-time';
+          timeSpan.textContent = String(c.time_tag);
+          meta.appendChild(timeSpan);
+        }
+
+        var likeBtn = document.createElement('button');
+        likeBtn.type = 'button';
+        likeBtn.className = 'comment-like-btn' + (isLiked ? ' liked active' : '');
+        likeBtn.setAttribute('aria-label', '赞评论');
+
+        function renderLikeBtnContent(likedNow) {
+          var count = baseLikes + (likedNow ? 1 : 0);
+          likeBtn.classList.toggle('liked', likedNow);
+          likeBtn.classList.toggle('active', likedNow);
+          likeBtn.innerHTML =
+            svgIcon(likedNow ? 'heart-solid' : 'heart-outline', 13) +
+            '<span>' +
+            String(count) +
+            '</span>';
+        }
+        renderLikeBtnContent(isLiked);
+
+        likeBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var curRound = state.round;
+          if (!curRound) return;
+          var nextLiked = !curRound.likedCommentsMap[commentKey];
+          if (nextLiked) {
+            curRound.likedCommentsMap[commentKey] = true;
+          } else {
+            delete curRound.likedCommentsMap[commentKey];
+          }
+          renderLikeBtnContent(nextLiked);
+          markEngaged(video.id);
+          curRound.commentActionsCount = (curRound.commentActionsCount || 0) + 1;
+          saveSessionProgress(true);
+        });
+
+        head.appendChild(meta);
+        head.appendChild(likeBtn);
+
+        var bodyDiv = document.createElement('div');
+        bodyDiv.className = 'comment-body';
+
+        var rawReply = String(c.reply_to || '').trim();
+        if (rawReply) {
+          var replyPill = document.createElement('span');
+          replyPill.className = 'comment-reply-pill';
+          replyPill.textContent = rawReply.charAt(0) === '@' ? '回复 ' + rawReply : '回复 @' + rawReply;
+          bodyDiv.appendChild(replyPill);
+        }
+
+        var textSpan = document.createElement('span');
+        textSpan.className = 'comment-text';
+        textSpan.textContent = c.text || '';
+        bodyDiv.appendChild(textSpan);
+
+        main.appendChild(head);
+        main.appendChild(bodyDiv);
+
+        item.appendChild(avatar);
+        item.appendChild(main);
+        container.appendChild(item);
+      })(combined[k]);
     }
+  }
+
+  function submitLocalComment(inputEl, listContainer, video, scrollContainer) {
+    var r = state.round;
+    if (!r || !video || !inputEl || !listContainer) return;
+    var rawText = (inputEl.value || '').trim();
+    if (!rawText) {
+      showToast('请先输入评论内容');
+      inputEl.focus();
+      return;
+    }
+    var clipped = rawText.slice(0, 80);
+    localCommentSeq += 1;
+    var newComment = {
+      _localId: 'loc_' + Date.now() + '_' + localCommentSeq,
+      user: '我（匿名参与者）',
+      text: clipped,
+      likes: 0,
+      time_tag: '刚刚',
+      reply_to: ''
+    };
+    if (!Array.isArray(r.localCommentsByVideo[video.id])) {
+      r.localCommentsByVideo[video.id] = [];
+    }
+    r.localCommentsByVideo[video.id].unshift(newComment);
+    inputEl.value = '';
+    markEngaged(video.id);
+    r.commentActionsCount = (r.commentActionsCount || 0) + 1;
+    renderCommentsForVideo(listContainer, video);
+    if (scrollContainer) {
+      scrollContainer.scrollTop = Math.max(0, listContainer.offsetTop - 44);
+    }
+    saveSessionProgress(true);
+    showToast('评论已发送');
   }
 
   function fetchResilientVideosJson() {
@@ -1358,7 +1580,9 @@
       var initPromise;
       if (IS_STATIC) {
         initPromise = fetchResilientVideosJson().then(function (catalog) {
-          if (!catalog || !Array.isArray(catalog.videos) || catalog.videos.length < 48) {
+          var verStr = catalog && catalog.version ? String(catalog.version) : '';
+          var minRequired = verStr.indexOf('3') === 0 ? 72 : 48;
+          if (!catalog || !Array.isArray(catalog.videos) || catalog.videos.length < minRequired) {
             throw new Error('视频素材数据不完整');
           }
 
@@ -1524,10 +1748,63 @@
         }
       }
     }
+
+    var likertGroups = document.querySelectorAll('#step-presurvey .likert-row[data-likert-field]');
+    for (var lg = 0; lg < likertGroups.length; lg++) {
+      var lField = likertGroups[lg].getAttribute('data-likert-field');
+      var lScore = Number(state.demographics[lField]) || 0;
+      var lBtns = likertGroups[lg].querySelectorAll('.likert-btn');
+      for (var lb = 0; lb < lBtns.length; lb++) {
+        if (Number(lBtns[lb].getAttribute('data-score')) === lScore && lScore >= 1 && lScore <= 7) {
+          lBtns[lb].classList.add('selected');
+        } else {
+          lBtns[lb].classList.remove('selected');
+        }
+      }
+    }
   }
 
   function updateFavCounter() {
     $('fav-counter').textContent = '已选 ' + state.baselineFavorites.length + ' / 3';
+  }
+
+  function openRoundGuideModal() {
+    var modal = $('round-guide-modal');
+    if (!modal) {
+      state.roundGuideSeen = true;
+      startRound(0, null, false);
+      return;
+    }
+    modal.classList.remove('hidden');
+    pushOverlayHistory('round-guide-modal');
+  }
+
+  function closeRoundGuideModal(fromPopstate) {
+    var modal = $('round-guide-modal');
+    if (!modal || modal.classList.contains('hidden')) return;
+    modal.classList.add('hidden');
+    popOverlayHistory('round-guide-modal', Boolean(fromPopstate));
+  }
+
+  function initRoundGuideModal() {
+    var startBtn = $('btn-round-guide-start');
+    if (!startBtn) return;
+    startBtn.addEventListener('click', function () {
+      audioUnlocked = true;
+      state.roundGuideSeen = true;
+      var modal = $('round-guide-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+      }
+      var idx = overlayStack.lastIndexOf('round-guide-modal');
+      if (idx >= 0) {
+        overlayStack.splice(idx, 1);
+      }
+      try {
+        history.replaceState({ hci: 'step-feed', seq: historySeq }, '', window.location.href);
+      } catch (err) {}
+      startRound(0, null, true);
+    });
   }
 
   function initPresurvey() {
@@ -1552,6 +1829,27 @@
       })(singleGroups[g]);
     }
 
+    var likertGroups = document.querySelectorAll('#step-presurvey .likert-row[data-likert-field]');
+    for (var lg = 0; lg < likertGroups.length; lg++) {
+      (function (group) {
+        var field = group.getAttribute('data-likert-field');
+        var buttons = group.querySelectorAll('.likert-btn');
+        for (var b = 0; b < buttons.length; b++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              for (var k = 0; k < buttons.length; k++) {
+                buttons[k].classList.remove('selected');
+              }
+              btn.classList.add('selected');
+              state.demographics[field] = parseInt(btn.getAttribute('data-score'), 10) || 0;
+              showError('presurvey-error', '');
+              saveSessionProgress(true);
+            });
+          })(buttons[b]);
+        }
+      })(likertGroups[lg]);
+    }
+
     $('btn-presurvey-next').addEventListener('click', function () {
       if (!state.demographics.gender) {
         showError('presurvey-error', '请选择您的性别。');
@@ -1569,6 +1867,16 @@
         showError('presurvey-error', '请回答是否曾关闭过个性化推荐。');
         return;
       }
+      var b1 = Number(state.demographics.b1_fatigue);
+      if (!b1 || b1 < 1 || b1 > 7) {
+        showError('presurvey-error', '请为第 5 题（推荐内容容易看腻的程度）选择 1–7 评分。');
+        return;
+      }
+      var b2 = Number(state.demographics.b2_openness);
+      if (!b2 || b2 < 1 || b2 > 7) {
+        showError('presurvey-error', '请为第 6 题（希望看到新领域内容的程度）选择 1–7 评分。');
+        return;
+      }
       if (state.baselineFavorites.length < 1 || state.baselineFavorites.length > 3) {
         showError('presurvey-error', '请选择 1 至 3 类您平时最常刷的内容。');
         return;
@@ -1577,7 +1885,11 @@
       audioUnlocked = true;
       state.activeRoundIdx = 0;
       state.completedRounds = [];
-      startRound(0, null, false);
+      if (!state.roundGuideSeen) {
+        openRoundGuideModal();
+      } else {
+        startRound(0, null, false);
+      }
     });
   }
 
@@ -1589,6 +1901,15 @@
     if (!r.exposedSet[videoId]) {
       r.exposedSet[videoId] = true;
       r.exposedIds.push(videoId);
+      if (
+        r.layout === 'dual' &&
+        !r.nudgeShown &&
+        r.exposedIds.length >= 8 &&
+        r.detailOpensCount === 0
+      ) {
+        r.nudgeShown = true;
+        showToast('提示：看到好奇的封面请点进去看几秒真视频，觉得不错可顺手点赞或看热评', 3600);
+      }
       checkCompletionUnlock();
       saveSessionProgress(false);
     }
@@ -1682,12 +2003,17 @@
       favoritedSet: toSet(favoritedIds),
       favoritedIds: favoritedIds,
       detailOpensCount: snap.detailOpensCount || 0,
+      commentActionsCount: snap.commentActionsCount || 0,
+      nudgeShown: Boolean(snap.nudgeShown),
+      likedCommentsMap: snap.likedCommentsMap || {},
+      localCommentsByVideo: snap.localCommentsByVideo || {},
       dwellMsByVideo: snap.dwellMsByVideo || {},
       activeElapsedMs: snap.activeElapsedMs || 0,
       paused: false,
       userPausedVideo: false,
       finishUnlocked: Boolean(snap.finishUnlocked),
       singleIdx: snap.singleIdx || 0,
+      drawerVideo: null,
       detailVideo: null,
       savedDualScrollTop: snap.dualScrollTop || 0
     };
@@ -2157,17 +2483,29 @@
     var r = state.round;
     if (!r || !video) return;
     r.detailOpensCount += 1;
+    r.commentActionsCount = (r.commentActionsCount || 0) + 1;
+    r.drawerVideo = video;
     markEngaged(video.id);
 
     $('drawer-title').textContent = '内容简介与热门评论（' + (video.comments_display || '0') + '）';
     $('drawer-summary').textContent = video.preview_summary || '';
-    renderCommentsInto($('drawer-comments-list'), video.sample_comments || []);
+    if ($('drawer-comment-input')) {
+      $('drawer-comment-input').value = '';
+    }
+    renderCommentsForVideo($('drawer-comments-list'), video);
+    if ($('drawer-body')) {
+      $('drawer-body').scrollTop = 0;
+    }
     $('single-comments-drawer').classList.remove('hidden');
     pushOverlayHistory('single-comments-drawer');
+    saveSessionProgress(true);
   }
 
   function closeSingleDrawer(fromPopstate) {
     if ($('single-comments-drawer').classList.contains('hidden')) return;
+    if (state.round) {
+      state.round.drawerVideo = null;
+    }
     $('single-comments-drawer').classList.add('hidden');
     popOverlayHistory('single-comments-drawer', Boolean(fromPopstate));
   }
@@ -2241,6 +2579,33 @@
         closeSingleDrawer(false);
       }
     });
+
+    if ($('btn-drawer-comment-send') && $('drawer-comment-input')) {
+      $('btn-drawer-comment-send').addEventListener('click', function () {
+        var r = state.round;
+        if (!r || !r.drawerVideo) return;
+        submitLocalComment(
+          $('drawer-comment-input'),
+          $('drawer-comments-list'),
+          r.drawerVideo,
+          $('drawer-body')
+        );
+      });
+      $('drawer-comment-input').addEventListener('keydown', function (e) {
+        e.stopPropagation();
+        if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+          e.preventDefault();
+          var r = state.round;
+          if (!r || !r.drawerVideo) return;
+          submitLocalComment(
+            $('drawer-comment-input'),
+            $('drawer-comments-list'),
+            r.drawerVideo,
+            $('drawer-body')
+          );
+        }
+      });
+    }
   }
 
   // ---- Version B & C: Two-Column Masonry & Full-Screen Real Video Modal ----
@@ -2465,7 +2830,10 @@
     $('detail-playback-fill').style.width = '0%';
     $('detail-playback-time').textContent = '00:00 / ' + formatMMSS(video.duration_sec || 20);
     $('detail-comments-heading').textContent = '热门评论（' + (video.comments_display || '0') + '）';
-    renderCommentsInto($('detail-comments-list'), video.sample_comments || []);
+    if ($('detail-comment-input')) {
+      $('detail-comment-input').value = '';
+    }
+    renderCommentsForVideo($('detail-comments-list'), video);
 
     var backdrop = $('detail-backdrop');
     backdrop.className = 'media-backdrop img-fade is-ambient';
@@ -2627,6 +2995,33 @@
       toggleFavorite(r.detailVideo.id);
       syncDetailActionButtons(r.detailVideo);
     });
+
+    if ($('btn-detail-comment-send') && $('detail-comment-input')) {
+      $('btn-detail-comment-send').addEventListener('click', function () {
+        var r = state.round;
+        if (!r || !r.detailVideo) return;
+        submitLocalComment(
+          $('detail-comment-input'),
+          $('detail-comments-list'),
+          r.detailVideo,
+          null
+        );
+      });
+      $('detail-comment-input').addEventListener('keydown', function (e) {
+        e.stopPropagation();
+        if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+          e.preventDefault();
+          var r = state.round;
+          if (!r || !r.detailVideo) return;
+          submitLocalComment(
+            $('detail-comment-input'),
+            $('detail-comments-list'),
+            r.detailVideo,
+            null
+          );
+        }
+      });
+    }
   }
 
   function openExitConfirmModal() {
@@ -2691,7 +3086,8 @@
       items_engaged_ids: engagedIds,
       liked_ids: likedIds,
       favorited_ids: favoritedIds,
-      detail_opens_count: r.detailOpensCount
+      detail_opens_count: r.detailOpensCount,
+      comment_actions_count: r.commentActionsCount || 0
     };
     state.round = null;
 
@@ -2738,6 +3134,14 @@
     });
 
     document.addEventListener('keydown', function (e) {
+      if (
+        e.key === 'Escape' &&
+        $('round-guide-modal') &&
+        !$('round-guide-modal').classList.contains('hidden')
+      ) {
+        closeRoundGuideModal(false);
+        return;
+      }
       if (state.currentStep !== 'step-feed' || !state.round) return;
       if (e.key === 'Escape') {
         if (!$('exit-confirm-modal').classList.contains('hidden')) {
@@ -2793,62 +3197,103 @@
     var listEl = $('rating-questions');
     listEl.innerHTML = '';
 
+    var groupByConstruct = {};
+    var groupOrder = [];
     for (var i = 0; i < LIKERT_ITEMS.length; i++) {
-      (function (item) {
-        var card = document.createElement('div');
-        card.className = 'rating-card';
+      var curItem = LIKERT_ITEMS[i];
+      if (!groupByConstruct[curItem.construct]) {
+        groupByConstruct[curItem.construct] = [];
+        groupOrder.push(curItem.construct);
+      }
+      groupByConstruct[curItem.construct].push(curItem);
+    }
 
-        var title = document.createElement('div');
-        title.className = 'rating-q-title';
-        title.textContent = item.title;
+    for (var g = 0; g < groupOrder.length; g++) {
+      var constructName = groupOrder[g];
+      var groupEl = document.createElement('div');
+      groupEl.className = 'rating-group';
 
-        var desc = document.createElement('div');
-        desc.className = 'rating-q-desc';
-        desc.textContent = item.desc;
+      var groupHeader = document.createElement('div');
+      groupHeader.className = 'rating-group-title';
+      groupHeader.textContent = constructName;
+      groupEl.appendChild(groupHeader);
 
-        var row = document.createElement('div');
-        row.className = 'likert-row';
+      var groupItems = groupByConstruct[constructName];
+      for (var j = 0; j < groupItems.length; j++) {
+        (function (item) {
+          var card = document.createElement('div');
+          card.className = 'rating-card' + (item.reverse ? ' is-reverse' : '');
 
-        for (var val = 1; val <= 7; val++) {
-          (function (score) {
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'likert-btn';
-            if (currentRatings[item.key] === score) {
-              btn.classList.add('selected');
-            }
-            btn.textContent = String(score);
-            btn.setAttribute('data-q', item.key);
-            btn.setAttribute('data-score', String(score));
-            btn.addEventListener('click', function () {
-              var siblings = row.querySelectorAll('.likert-btn');
-              for (var s = 0; s < siblings.length; s++) {
-                siblings[s].classList.remove('selected');
+          var metaRow = document.createElement('div');
+          metaRow.className = 'rating-card-meta';
+
+          var badge = document.createElement('span');
+          badge.className = 'construct-badge';
+          badge.textContent = item.construct;
+          metaRow.appendChild(badge);
+
+          if (item.reverse && item.reverseTag) {
+            var revPill = document.createElement('span');
+            revPill.className = 'reverse-pill';
+            revPill.textContent = item.reverseTag;
+            metaRow.appendChild(revPill);
+          }
+
+          var title = document.createElement('div');
+          title.className = 'rating-q-title';
+          title.textContent = item.title;
+
+          var desc = document.createElement('div');
+          desc.className = 'rating-q-desc';
+          desc.textContent = item.desc;
+
+          var row = document.createElement('div');
+          row.className = 'likert-row';
+
+          for (var val = 1; val <= 7; val++) {
+            (function (score) {
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'likert-btn';
+              if (currentRatings[item.key] === score) {
+                btn.classList.add('selected');
               }
-              btn.classList.add('selected');
-              currentRatings[item.key] = score;
-              showError('rating-error', '');
-              saveSessionProgress(true);
-            });
-            row.appendChild(btn);
-          })(val);
-        }
+              btn.textContent = String(score);
+              btn.setAttribute('data-q', item.key);
+              btn.setAttribute('data-score', String(score));
+              btn.addEventListener('click', function () {
+                var siblings = row.querySelectorAll('.likert-btn');
+                for (var s = 0; s < siblings.length; s++) {
+                  siblings[s].classList.remove('selected');
+                }
+                btn.classList.add('selected');
+                currentRatings[item.key] = score;
+                showError('rating-error', '');
+                saveSessionProgress(true);
+              });
+              row.appendChild(btn);
+            })(val);
+          }
 
-        var anchors = document.createElement('div');
-        anchors.className = 'likert-anchors';
-        var leftAnchor = document.createElement('span');
-        leftAnchor.textContent = '1 = 非常不同意';
-        var rightAnchor = document.createElement('span');
-        rightAnchor.textContent = '7 = 非常同意';
-        anchors.appendChild(leftAnchor);
-        anchors.appendChild(rightAnchor);
+          var anchors = document.createElement('div');
+          anchors.className = 'likert-anchors';
+          var leftAnchor = document.createElement('span');
+          leftAnchor.textContent = '1 = 非常不同意';
+          var rightAnchor = document.createElement('span');
+          rightAnchor.textContent = '7 = 非常同意';
+          anchors.appendChild(leftAnchor);
+          anchors.appendChild(rightAnchor);
 
-        card.appendChild(title);
-        card.appendChild(desc);
-        card.appendChild(row);
-        card.appendChild(anchors);
-        listEl.appendChild(card);
-      })(LIKERT_ITEMS[i]);
+          card.appendChild(metaRow);
+          card.appendChild(title);
+          card.appendChild(desc);
+          card.appendChild(row);
+          card.appendChild(anchors);
+          groupEl.appendChild(card);
+        })(groupItems[j]);
+      }
+
+      listEl.appendChild(groupEl);
     }
 
     showScreen('step-rating');
@@ -2864,18 +3309,21 @@
       for (var i = 0; i < LIKERT_ITEMS.length; i++) {
         var key = LIKERT_ITEMS[i].key;
         if (!currentRatings[key]) {
-          showError('rating-error', '请先完成全部 5 项评分再继续。');
+          showError('rating-error', '请先完成全部 8 项评分再继续。');
           return;
         }
       }
 
       var pm = state.pendingRoundMetrics;
       pm.ratings = {
-        q1_quality: currentRatings.q1_quality,
-        q2_novelty: currentRatings.q2_novelty,
-        q3_ease: currentRatings.q3_ease,
-        q4_reuse: currentRatings.q4_reuse,
-        q5_satisfaction: currentRatings.q5_satisfaction
+        q1_ease: currentRatings.q1_ease,
+        q2_annoyance: currentRatings.q2_annoyance,
+        q3_quality: currentRatings.q3_quality,
+        q4_appeal: currentRatings.q4_appeal,
+        q5_diversity: currentRatings.q5_diversity,
+        q6_serendipity: currentRatings.q6_serendipity,
+        q7_decocoon: currentRatings.q7_decocoon,
+        q8_reuse: currentRatings.q8_reuse
       };
       state.completedRounds.push(pm);
       state.pendingRoundMetrics = null;
@@ -2950,11 +3398,13 @@
       state.demographics.gender,
       state.demographics.grade_role,
       state.demographics.daily_hours,
-      state.demographics.ever_disabled_rec
+      state.demographics.ever_disabled_rec,
+      Number(state.demographics.b1_fatigue) || 0,
+      Number(state.demographics.b2_openness) || 0
     ];
 
     var fullObj = {
-      v: 2,
+      v: 3,
       id: state.sessionId,
       o: state.orderCode,
       hs: state.hotSwap,
@@ -2962,6 +3412,8 @@
       d: demoArr,
       fav: state.baselineFavorites.slice(),
       rk: [r1, r2, r3],
+      r1w: state.top1Reasons.slice(),
+      r3w: state.rank3Reasons.slice(),
       r: state.completedRounds.map(function (rd) {
         return [
           rd.round_index,
@@ -2970,29 +3422,33 @@
           rd.duration_sec,
           rd.early_exit,
           rd.detail_opens_count,
-          rd.items_exposed_ids.join(','),
-          rd.items_engaged_ids.join(','),
-          rd.liked_ids.join(','),
-          rd.favorited_ids.join(','),
+          rd.comment_actions_count || 0,
+          encodePoolBitmask(rd.items_exposed_ids, rd.pool),
+          encodePoolBitmask(rd.items_engaged_ids, rd.pool),
+          encodePoolBitmask(rd.liked_ids, rd.pool),
+          encodePoolBitmask(rd.favorited_ids, rd.pool),
           [
-            rd.ratings.q1_quality,
-            rd.ratings.q2_novelty,
-            rd.ratings.q3_ease,
-            rd.ratings.q4_reuse,
-            rd.ratings.q5_satisfaction
+            rd.ratings.q1_ease,
+            rd.ratings.q2_annoyance,
+            rd.ratings.q3_quality,
+            rd.ratings.q4_appeal,
+            rd.ratings.q5_diversity,
+            rd.ratings.q6_serendipity,
+            rd.ratings.q7_decocoon,
+            rd.ratings.q8_reuse
           ]
         ];
       })
     };
 
-    var fullStr = 'HCI2:' + utf8ToBase64Url(JSON.stringify(fullObj));
+    var fullStr = 'HCI3:' + utf8ToBase64Url(JSON.stringify(fullObj));
 
     var baselineSet = {};
     for (var i = 0; i < state.baselineFavorites.length; i++) {
       baselineSet[state.baselineFavorites[i]] = true;
     }
     var summaryObj = {
-      v: 2,
+      v: 3,
       id: state.sessionId,
       o: state.orderCode,
       hs: state.hotSwap,
@@ -3000,6 +3456,8 @@
       d: demoArr,
       fav: state.baselineFavorites.slice(),
       rk: [r1, r2, r3],
+      r1w: state.top1Reasons.slice(),
+      r3w: state.rank3Reasons.slice(),
       r: state.completedRounds.map(function (rd) {
         var m = summarizeRoundMetrics(rd, baselineSet);
         return [
@@ -3009,6 +3467,7 @@
           rd.duration_sec,
           rd.early_exit,
           rd.detail_opens_count,
+          rd.comment_actions_count || 0,
           m.exposedCount,
           m.engagedCount,
           m.likesCount,
@@ -3022,16 +3481,19 @@
           m.newItemsExp,
           m.newItemsEng,
           [
-            rd.ratings.q1_quality,
-            rd.ratings.q2_novelty,
-            rd.ratings.q3_ease,
-            rd.ratings.q4_reuse,
-            rd.ratings.q5_satisfaction
+            rd.ratings.q1_ease,
+            rd.ratings.q2_annoyance,
+            rd.ratings.q3_quality,
+            rd.ratings.q4_appeal,
+            rd.ratings.q5_diversity,
+            rd.ratings.q6_serendipity,
+            rd.ratings.q7_decocoon,
+            rd.ratings.q8_reuse
           ]
         ];
       })
     };
-    var summaryStr = 'HCI2S:' + utf8ToBase64Url(JSON.stringify(summaryObj));
+    var summaryStr = 'HCI3S:' + utf8ToBase64Url(JSON.stringify(summaryObj));
 
     return {
       fullStr: fullStr,
@@ -3059,6 +3521,32 @@
     return url;
   }
 
+  function fitFeishuUrl(receiptId, encoded, rawFeedback) {
+    var dataToSend =
+      encoded.fullStr.length <= encoded.summaryStr.length ? encoded.fullStr : encoded.summaryStr;
+    var chars =
+      typeof Array.from === 'function'
+        ? Array.from(String(rawFeedback || '').slice(0, 200))
+        : String(rawFeedback || '').slice(0, 200).split('');
+    var feedbackForUrl = chars.join('');
+    var feishuUrl = buildFeishuUrl(receiptId, dataToSend, feedbackForUrl);
+
+    if (feishuUrl.length > 1950 && encoded.summaryStr.length < dataToSend.length) {
+      dataToSend = encoded.summaryStr;
+      feishuUrl = buildFeishuUrl(receiptId, dataToSend, feedbackForUrl);
+    }
+    while (feishuUrl.length > 1950 && chars.length > 0) {
+      chars.pop();
+      feedbackForUrl = chars.join('');
+      feishuUrl = buildFeishuUrl(receiptId, dataToSend, feedbackForUrl);
+    }
+    return {
+      feishuUrl: feishuUrl,
+      dataToSend: dataToSend,
+      feedbackForUrl: feedbackForUrl
+    };
+  }
+
   function syncRankingButtons() {
     var rows = document.querySelectorAll('#step-final .rank-row');
     for (var i = 0; i < rows.length; i++) {
@@ -3073,14 +3561,53 @@
         }
       }
     }
+    if ($('top1-reasons-label')) {
+      $('top1-reasons-label').textContent = state.ranking.rank_1
+        ? '您把「' + state.ranking.rank_1 + '」排第 1 名的主要原因'
+        : '您把第 1 名排在最前的主要原因';
+    }
+    if ($('rank3-reasons-label')) {
+      $('rank3-reasons-label').textContent = state.ranking.rank_3
+        ? '您把「' + state.ranking.rank_3 + '」排第 3 名的主要原因'
+        : '您把第 3 名排在最后的主要原因';
+    }
+  }
+
+  function syncFinalReasonChips() {
+    var top1Grid = $('top1-reasons-grid');
+    if (top1Grid) {
+      var tBtns = top1Grid.querySelectorAll('.chip');
+      for (var i = 0; i < tBtns.length; i++) {
+        var code = tBtns[i].getAttribute('data-code');
+        tBtns[i].classList.toggle('selected', state.top1Reasons.indexOf(code) >= 0);
+      }
+    }
+    if ($('top1-reasons-counter')) {
+      $('top1-reasons-counter').textContent = '已选 ' + state.top1Reasons.length + ' / 3';
+    }
+
+    var rank3Grid = $('rank3-reasons-grid');
+    if (rank3Grid) {
+      var rBtns = rank3Grid.querySelectorAll('.chip');
+      for (var j = 0; j < rBtns.length; j++) {
+        var rCode = rBtns[j].getAttribute('data-code');
+        rBtns[j].classList.toggle('selected', state.rank3Reasons.indexOf(rCode) >= 0);
+      }
+    }
+    if ($('rank3-reasons-counter')) {
+      $('rank3-reasons-counter').textContent = '已选 ' + state.rank3Reasons.length + ' / 2';
+    }
   }
 
   function openFinalStep(skipHistoryPush) {
     if (!skipHistoryPush) {
       state.ranking = { rank_1: '', rank_2: '', rank_3: '' };
+      state.top1Reasons = [];
+      state.rank3Reasons = [];
       $('open-feedback').value = '';
     }
     syncRankingButtons();
+    syncFinalReasonChips();
     showError('final-error', '');
     $('offline-fallback').classList.add('hidden');
     showScreen('step-final');
@@ -3160,6 +3687,48 @@
       })(rows[i]);
     }
 
+    function bindReasonGroup(gridId, targetArrName, maxPick, limitMsg) {
+      var grid = $(gridId);
+      if (!grid) return;
+      var btns = grid.querySelectorAll('.chip');
+      for (var i = 0; i < btns.length; i++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var code = btn.getAttribute('data-code') || '';
+            if (!code) return;
+            var arr = state[targetArrName];
+            var idx = arr.indexOf(code);
+            if (idx >= 0) {
+              arr.splice(idx, 1);
+              showError('final-error', '');
+            } else {
+              if (arr.length >= maxPick) {
+                showError('final-error', limitMsg);
+                return;
+              }
+              arr.push(code);
+              showError('final-error', '');
+            }
+            syncFinalReasonChips();
+            saveSessionProgress(true);
+          });
+        })(btns[i]);
+      }
+    }
+
+    bindReasonGroup(
+      'top1-reasons-grid',
+      'top1Reasons',
+      3,
+      '第 1 名原因最多选择 3 项，可先取消一项再改选。'
+    );
+    bindReasonGroup(
+      'rank3-reasons-grid',
+      'rank3Reasons',
+      2,
+      '第 3 名原因最多选择 2 项，可先取消一项再改选。'
+    );
+
     $('open-feedback').addEventListener('input', function () {
       state.openFeedback = $('open-feedback').value || '';
       saveSessionProgress(false);
@@ -3191,17 +3760,19 @@
         showError('final-error', '三个名次必须对应不同的版本，请检查后重选。');
         return;
       }
+      if (state.top1Reasons.length < 1 || state.top1Reasons.length > 3) {
+        showError('final-error', '请选择 1 至 3 项您把第 1 名排在最前的主要原因。');
+        return;
+      }
+      if (state.rank3Reasons.length < 1 || state.rank3Reasons.length > 2) {
+        showError('final-error', '请选择 1 至 2 项您把第 3 名排在最后的主要原因。');
+        return;
+      }
 
       if (IS_STATIC) {
-        var feedback = ($('open-feedback').value || '').trim().slice(0, 200);
+        var rawFeedback = ($('open-feedback').value || '').trim();
         var encoded = buildEncodedPayload(r1, r2, r3);
-        var dataToSend = encoded.fullStr;
-        var feishuUrl = buildFeishuUrl(state.receiptId, dataToSend, feedback);
-
-        if (feishuUrl.length > 1950) {
-          dataToSend = encoded.summaryStr;
-          feishuUrl = buildFeishuUrl(state.receiptId, dataToSend, feedback.slice(0, 120));
-        }
+        var fitted = fitFeishuUrl(state.receiptId, encoded, rawFeedback);
 
         try {
           localStorage.setItem(
@@ -3209,14 +3780,14 @@
             JSON.stringify({
               receipt_id: state.receiptId,
               data: encoded.fullStr,
-              feedback: feedback
+              feedback: rawFeedback
             })
           );
         } catch (storageErr) {}
 
         state.doneData = {
           receiptId: state.receiptId,
-          feishuUrl: feishuUrl,
+          feishuUrl: fitted.feishuUrl,
           fullStr: encoded.fullStr
         };
         applyDoneUI(state.doneData);
@@ -3237,7 +3808,14 @@
       var payload = {
         session_id: state.sessionId,
         consent_agreed: true,
-        demographics: state.demographics,
+        demographics: {
+          gender: state.demographics.gender,
+          grade_role: state.demographics.grade_role,
+          daily_hours: state.demographics.daily_hours,
+          ever_disabled_rec: state.demographics.ever_disabled_rec,
+          b1_fatigue: Number(state.demographics.b1_fatigue) || 0,
+          b2_openness: Number(state.demographics.b2_openness) || 0
+        },
         baseline_favorites: state.baselineFavorites.slice(),
         rounds: state.completedRounds,
         ranking: {
@@ -3245,6 +3823,8 @@
           rank_2: r2,
           rank_3: r3
         },
+        top1_reasons: state.top1Reasons.slice(),
+        rank3_reasons: state.rank3Reasons.slice(),
         open_feedback: serverFeedback
       };
 
@@ -3299,11 +3879,11 @@
   function applyModeLabels() {
     if (IS_STATIC) {
       $('intro-step-3-static').innerHTML =
-        '<strong>提交到收集表</strong>：最后选出排序并点击提交按钮，跳转至飞书收集表确认提交（数据会自动填好）。';
+        '<strong>提交到收集表</strong>：最后完成排序与原因勾选并点击提交，跳转至飞书收集表确认提交（数据会自动填好）。';
       $('btn-final-submit').textContent = '生成数据并前往提交';
     } else {
       $('intro-step-3-static').innerHTML =
-        '<strong>整体对比排序</strong>：最后选出您对三个版本的偏好排序即可完成。';
+        '<strong>整体对比排序</strong>：最后选出您对三个版本的偏好排序与原因即可完成。';
       $('btn-final-submit').textContent = '提交实验数据';
     }
     applyDoneUI(state.doneData);
@@ -3324,6 +3904,7 @@
     initHistoryGuard();
     initResumeBanner();
     initIntro();
+    initRoundGuideModal();
     initPresurvey();
     initFeedHeaderAndControls();
     initSingleInteractions();

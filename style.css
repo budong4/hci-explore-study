@@ -367,6 +367,8 @@ textarea {
   background: var(--surface);
   color: var(--text-sub);
   font-size: 13.5px;
+  max-width: 100%;
+  text-align: left;
   cursor: pointer;
   transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
@@ -1006,7 +1008,7 @@ textarea {
   background: var(--surface);
   border-top: 1px solid var(--border);
   border-radius: 16px 16px 0 0;
-  max-height: 74%;
+  max-height: 78%;
   display: flex;
   flex-direction: column;
 }
@@ -1043,7 +1045,9 @@ textarea {
 }
 
 .drawer-body {
-  padding: 14px 16px calc(22px + env(safe-area-inset-bottom));
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 14px 16px 16px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -1072,35 +1076,153 @@ textarea {
 }
 
 .comment-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   background: var(--surface-2);
   border-radius: 10px;
   padding: 10px 12px;
+}
+
+.comment-avatar {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.comment-main {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .comment-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   font-size: 12px;
   color: var(--text-muted);
   margin-bottom: 4px;
 }
 
+.comment-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
 .comment-user {
   font-weight: 600;
   color: var(--text-sub);
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.comment-likes {
+.comment-time {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.comment-like-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.comment-like-btn.liked,
+.comment-like-btn.active {
+  background: rgba(254, 44, 85, 0.16);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.comment-body {
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.comment-reply-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  padding: 1px 7px;
+  margin-right: 6px;
+  vertical-align: 1px;
 }
 
 .comment-text {
-  font-size: 13.5px;
   color: var(--text);
-  line-height: 1.48;
+}
+
+.comment-composer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.comment-composer-inline {
+  padding: 0 0 12px;
+  background: transparent;
+  border-top: none;
+}
+
+.comment-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.comment-input:focus {
+  border-color: rgba(254, 44, 85, 0.6);
+}
+
+.comment-send-btn {
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.comment-send-btn:active {
+  transform: scale(0.97);
 }
 
 /* Version B & C: Two-column staggered masonry */
@@ -1531,12 +1653,93 @@ textarea {
   color: #ffffff;
 }
 
+/* 1-Time Round Guide Modal */
+.guide-dialog {
+  max-width: 356px;
+  padding: 18px 16px 16px;
+}
+
+.guide-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fda4af;
+  background: var(--accent-soft);
+  border: 1px solid rgba(254, 44, 85, 0.35);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.guide-steps {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.guide-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 11px;
+}
+
+.guide-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid rgba(254, 44, 85, 0.45);
+  color: #fda4af;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.guide-steps strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.guide-steps p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-sub);
+  line-height: 1.48;
+}
+
 /* Step 4: Likert rating */
 .rating-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   margin-bottom: 18px;
+}
+
+.rating-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rating-group-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-left: 2px;
 }
 
 .rating-card {
@@ -1544,6 +1747,41 @@ textarea {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 13px 13px 14px;
+}
+
+.rating-card.is-reverse {
+  border-color: rgba(245, 158, 11, 0.36);
+}
+
+.rating-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  flex-wrap: wrap;
+}
+
+.construct-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.reverse-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 
 .rating-q-title {
