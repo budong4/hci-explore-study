@@ -1,0 +1,1906 @@
+{
+  "version": "1.0",
+  "baseline_category_options": [
+    "搞笑娱乐",
+    "游戏",
+    "科技数码",
+    "知识科普",
+    "人文历史",
+    "自然旅行",
+    "音乐艺术",
+    "美食手工",
+    "体育运动",
+    "影视纪实",
+    "情感社会",
+    "生活日常"
+  ],
+  "balanced_categories": [
+    "知识科普",
+    "人文历史",
+    "自然旅行",
+    "科技数码",
+    "音乐艺术",
+    "美食手工",
+    "体育运动",
+    "影视纪实"
+  ],
+  "videos": [
+    {
+      "id": "h1_01",
+      "pool": "hot_1",
+      "category": "搞笑娱乐",
+      "sub_tag": "职场反转",
+      "title": "帮同事带冰美式结果被当成摸鱼，反转笑翻全组",
+      "author": "工位摸鱼小陈",
+      "avatar_color": "#4A90E2",
+      "duration_sec": 34,
+      "likes_display": "16.4万",
+      "comments_display": "4120",
+      "cover_url": "/covers/h1_01.jpg",
+      "preview_summary": "小陈好心跑腿买回特价冰美式，刚坐回工位就被对桌女同事连连追问为什么迟到十分钟。小陈急得比划着解释排了长队，正争得面红耳赤时女同事突然憋不住笑出声，原来杯身上早就贴着总监买单请全组喝的标签。",
+      "sample_comments": [
+        {
+          "user": "可乐加冰不加糖",
+          "text": "笑死，前面演得太急后面反转太快",
+          "likes": 892
+        },
+        {
+          "user": "夜班打工人",
+          "text": "关了推荐刷到的都是这类段子，不过这个反转确实好笑",
+          "likes": 347
+        },
+        {
+          "user": "南门保安亭",
+          "text": "免费咖啡居然还能顺便看场小品",
+          "likes": 198
+        }
+      ]
+    },
+    {
+      "id": "h1_02",
+      "pool": "hot_1",
+      "category": "搞笑娱乐",
+      "sub_tag": "街头整蛊",
+      "title": "坐路边长椅收到朋友整蛊群消息，当场表情失控",
+      "author": "街角大话筒",
+      "avatar_color": "#E67E22",
+      "duration_sec": 29,
+      "likes_display": "22.8万",
+      "comments_display": "6530",
+      "cover_url": "/covers/h1_02.jpg",
+      "preview_summary": "博主午休坐在写字楼广场长椅上等朋友买午饭，低头刷手机突然看见朋友趁他不在把大合照发进了部门工作群还艾特了全员。他瞪大眼睛张着嘴原地石化五秒，路过行人还以为发生了什么惊天大事。",
+      "sample_comments": [
+        {
+          "user": "柠檬茶少冰",
+          "text": "这震惊小表情可以直接截成表情包",
+          "likes": 1205
+        },
+        {
+          "user": "晚安好梦",
+          "text": "这种街头搞笑短剧现在怎么刷哪都是",
+          "likes": 284
+        }
+      ]
+    },
+    {
+      "id": "h1_03",
+      "pool": "hot_1",
+      "category": "搞笑娱乐",
+      "sub_tag": "情侣段子",
+      "title": "女友说只买了一小袋日用品，结果拆出整套奇葩小物",
+      "author": "阿乐和七七",
+      "avatar_color": "#E85D75",
+      "duration_sec": 38,
+      "likes_display": "13.7万",
+      "comments_display": "2940",
+      "cover_url": "/covers/h1_03.jpg",
+      "preview_summary": "周末刚在客厅沙发坐下，女友拎着一只牛皮纸袋神神秘秘走过来让他猜里面是什么。男友满心以为是球鞋或机械键盘，两人抢着打开纸袋一瞧竟是造型离谱的青蛙眼罩和防困夹子，当场笑到躺倒。",
+      "sample_comments": [
+        {
+          "user": "橘子味汽水",
+          "text": "这眼神拉扯太有情侣日常感了",
+          "likes": 643
+        },
+        {
+          "user": "草莓糯米糍",
+          "text": "我对象每次逛街回来也爱买这种奇奇怪怪的东西",
+          "likes": 215
+        }
+      ]
+    },
+    {
+      "id": "h1_04",
+      "pool": "hot_1",
+      "category": "搞笑娱乐",
+      "sub_tag": "生活整蛊",
+      "title": "假装快递员上门送超大空箱子，室友接过手瞬间傻眼",
+      "author": "四号楼喜剧人",
+      "avatar_color": "#27AE60",
+      "duration_sec": 27,
+      "likes_display": "19.1万",
+      "comments_display": "5180",
+      "cover_url": "/covers/h1_04.jpg",
+      "preview_summary": "博主借来朋友工作服和鸭舌帽，在公寓走廊抱着一个齐胸高的特大号纸箱按响好友门铃。好友兴高采烈迎出来双手接过箱子，一入手才发现轻飘飘像装了一箱空气，打开胶带里面只有一张写着“记得还我十块钱”的纸条。",
+      "sample_comments": [
+        {
+          "user": "不想起早八",
+          "text": "十块钱搞这么大排面属实费心了",
+          "likes": 954
+        },
+        {
+          "user": "风吹麦浪",
+          "text": "塑料兄弟情实锤，笑死我",
+          "likes": 312
+        }
+      ]
+    },
+    {
+      "id": "h1_05",
+      "pool": "hot_1",
+      "category": "搞笑娱乐",
+      "sub_tag": "宿舍日常",
+      "title": "寝室仅剩最后一桶泡面，石头剪刀布定生死",
+      "author": "306夜宵小队",
+      "avatar_color": "#9B59B6",
+      "duration_sec": 31,
+      "likes_display": "11.5万",
+      "comments_display": "2410",
+      "cover_url": "/covers/h1_05.jpg",
+      "preview_summary": "半夜两点全寝室饿得前胸贴后背，翻箱倒柜只找出一桶老坛酸菜面。两个室友围在书桌旁郑重其事剪刀石头布五局三胜，结果赢家刚把面端回桌边手一抖撒了半盒辣椒粉，最后两人蹲在阳台轮流喝凉水。",
+      "sample_comments": [
+        {
+          "user": "土豆丝拌饭",
+          "text": "大学深夜最真实写照了",
+          "likes": 530
+        },
+        {
+          "user": "阿凯睡不着",
+          "text": "怎么每次输赢都这么戏剧性",
+          "likes": 176
+        }
+      ]
+    },
+    {
+      "id": "h1_06",
+      "pool": "hot_1",
+      "category": "搞笑娱乐",
+      "sub_tag": "沙雕短剧",
+      "title": "戴墨镜在超市大白菜摊前走秀摆拍，路人大妈看懵了",
+      "author": "老张爱演戏",
+      "avatar_color": "#2C3E50",
+      "duration_sec": 42,
+      "likes_display": "25.3万",
+      "comments_display": "7820",
+      "cover_url": "/covers/h1_06.jpg",
+      "preview_summary": "主角戴着超大黑墨镜推着购物车冲进生鲜区，站在绿油油的大白菜堆前突然卡点摆出时尚大片造型，一路对着手机镜头凹姿势。身后挑菜的大妈拎着塑料袋看了半分钟，默默问了句“姑娘这棵菜今天还打折不”。",
+      "sample_comments": [
+        {
+          "user": "抹茶千层派",
+          "text": "只要自己不尴尬，尴尬的就是菜市场",
+          "likes": 1410
+        },
+        {
+          "user": "小雨滴答",
+          "text": "关了推荐刷到的都是这类段子，套路好相似",
+          "likes": 428
+        }
+      ]
+    },
+    {
+      "id": "h1_07",
+      "pool": "hot_1",
+      "category": "搞笑娱乐",
+      "sub_tag": "职场搞笑",
+      "title": "穿毛绒小熊拖鞋去会议室门口，迎面撞上部门女总监",
+      "author": "打工人小雯",
+      "avatar_color": "#16A085",
+      "duration_sec": 26,
+      "likes_display": "14.8万",
+      "comments_display": "3650",
+      "cover_url": "/covers/h1_07.jpg",
+      "preview_summary": "周三午休小雯图舒服在工位换上毛茸茸的小熊棉拖鞋，晃晃悠悠站到玻璃会议室门口准备接热水。刚巧女总监穿着高跟鞋西装革履推门走出来，低头目光精准停在两只可爱小熊头上，小雯瞬间僵成雕像不敢动弹。",
+      "sample_comments": [
+        {
+          "user": "咖啡续命中",
+          "text": "小熊拖鞋眼神都在求饶哈哈哈",
+          "likes": 711
+        },
+        {
+          "user": "西瓜不甜",
+          "text": "总监心里肯定也在强忍着笑",
+          "likes": 265
+        }
+      ]
+    },
+    {
+      "id": "h1_08",
+      "pool": "hot_1",
+      "category": "搞笑娱乐",
+      "sub_tag": "街采整活",
+      "title": "拿毛绒大话筒跟路人接唱老歌，大叔全麦飙高音",
+      "author": "闹市区麦霸",
+      "avatar_color": "#D35400",
+      "duration_sec": 36,
+      "likes_display": "18.2万",
+      "comments_display": "4490",
+      "cover_url": "/covers/h1_08.jpg",
+      "preview_summary": "博主拿着比脸还大的粉色毛绒话筒在步行街随机起头唱老歌，原本只想拍路人社恐躲闪的反应，没想到一位提着公文包的中年大叔停下脚步直接稳稳接住副歌高音，气息稳得周围逛街的年轻人集体鼓掌叫好。",
+      "sample_comments": [
+        {
+          "user": "山海皆可平",
+          "text": "大叔年轻时绝对是麦霸",
+          "likes": 845
+        },
+        {
+          "user": "芒果布丁",
+          "text": "大话筒一递过去气场都不一样了",
+          "likes": 230
+        }
+      ]
+    },
+    {
+      "id": "h1_09",
+      "pool": "hot_1",
+      "category": "搞笑娱乐",
+      "sub_tag": "厨房翻车",
+      "title": "自信展示颠勺绝技，三分钟后锅底黑得像煤球",
+      "author": "灶台灾难现场",
+      "avatar_color": "#C0392B",
+      "duration_sec": 24,
+      "likes_display": "12.9万",
+      "comments_display": "3190",
+      "cover_url": "/covers/h1_09.jpg",
+      "preview_summary": "信誓旦旦要给来家里做客的朋友露一手拿手可乐鸡翅，开场摆盘架势堪比星级大厨，结果接了个外卖电话忘了调小火。等闻到焦糊味冲回厨房时，平底锅已经黑成炭块，最后还是老老实实打开软件点了烧烤外卖。",
+      "sample_comments": [
+        {
+          "user": "干饭第一名",
+          "text": "这锅还能要吗哈哈哈哈",
+          "likes": 592
+        },
+        {
+          "user": "芝麻糊糊",
+          "text": "外卖员才是厨神本人",
+          "likes": 188
+        }
+      ]
+    },
+    {
+      "id": "h1_10",
+      "pool": "hot_1",
+      "category": "搞笑娱乐",
+      "sub_tag": "反转短剧",
+      "title": "宿舍里戴荧光墨镜左右开弓接电话演霸总，笑麻了",
+      "author": "穷开心剧组",
+      "avatar_color": "#8E44AD",
+      "duration_sec": 39,
+      "likes_display": "20.6万",
+      "comments_display": "5340",
+      "cover_url": "/covers/h1_10.jpg",
+      "preview_summary": "男生戴着花里胡哨的荧光大墨镜坐在窄小宿舍桌前，左右手各举一台手机同时用低沉嗓音谈几个亿的虚构生意。结果正演到兴头上舍友从上铺探头问“那我昨天垫付的四块五煎饼钱啥时候转”，当场破功笑场。",
+      "sample_comments": [
+        {
+          "user": "剧组盒饭君",
+          "text": "左耳朵谈并购右耳朵赊泡面是吧",
+          "likes": 1030
+        },
+        {
+          "user": "土豆泥配烤肠",
+          "text": "太有宿舍生活气息了根本演不假",
+          "likes": 364
+        }
+      ]
+    },
+    {
+      "id": "h1_11",
+      "pool": "hot_1",
+      "category": "情感社会",
+      "sub_tag": "城市夜话",
+      "title": "大雨夜在末班公交站避雨，陌生阿姨塞来半袋热包子",
+      "author": "北漂小舟vlog",
+      "avatar_color": "#34495E",
+      "duration_sec": 58,
+      "likes_display": "17.5万",
+      "comments_display": "4860",
+      "cover_url": "/covers/h1_11.jpg",
+      "preview_summary": "加班到晚上十点半赶上突降大雨，站台上只剩下博主和一位刚下夜班的保洁阿姨。阿姨看他没带伞又饿得直咽口水，从保温袋里掏出两个刚热过的菜包递过来，两人坐在站牌下聊起各自老家的冬天，平实又暖心。",
+      "sample_comments": [
+        {
+          "user": "晚风轻拂",
+          "text": "在外奔波最受不了这种突然的善意",
+          "likes": 1520
+        },
+        {
+          "user": "热美式不加糖",
+          "text": "大城市里总有让人想坚持下去的瞬间",
+          "likes": 489
+        }
+      ]
+    },
+    {
+      "id": "h1_12",
+      "pool": "hot_1",
+      "category": "情感社会",
+      "sub_tag": "青年观察",
+      "title": "毕业三年深夜坐在天桥台阶上，聊聊留还是回老家",
+      "author": "阿林的笔记本",
+      "avatar_color": "#5D6D7E",
+      "duration_sec": 74,
+      "likes_display": "11.2万",
+      "comments_display": "3970",
+      "cover_url": "/covers/h1_12.jpg",
+      "preview_summary": "凌晨十二点刚送完合租室友搬家去高铁站，博主坐在城市立交桥下的台阶上对着镜头算了一笔真实账。从房租水电、通勤时间聊到父母养老和朋友离散，没有大道理也没有鸡汤，只把同龄人共同的纠结讲得格外透彻。",
+      "sample_comments": [
+        {
+          "user": "九月秋风",
+          "text": "刚毕业时觉得无所谓，第三年真的会反复想",
+          "likes": 912
+        },
+        {
+          "user": "青柠气泡水",
+          "text": "每条开支都说进我心坎里了",
+          "likes": 344
+        }
+      ]
+    },
+    {
+      "id": "h1_13",
+      "pool": "hot_1",
+      "category": "情感社会",
+      "sub_tag": "人间烟火",
+      "title": "老巷口牵手散步的金婚夫妻，奶奶说他吵架总先低头",
+      "author": "胡同记忆收集",
+      "avatar_color": "#A04000",
+      "duration_sec": 52,
+      "likes_display": "15.8万",
+      "comments_display": "3290",
+      "cover_url": "/covers/h1_13.jpg",
+      "preview_summary": "傍晚老城区青石板巷子里，一对七十多岁的老夫妻手挽手慢悠悠往菜市场走。路人随口搭话问起结婚五十年的相处秘诀，爷爷在一旁挠头笑得像个小伙，奶奶乐呵呵补了一句“他嘴笨吵不赢我，每次都自己去厨房洗碗”。",
+      "sample_comments": [
+        {
+          "user": "桂花糯米藕",
+          "text": "这才是细水长流的浪漫啊",
+          "likes": 1180
+        },
+        {
+          "user": "慢半拍先生",
+          "text": "看着背影莫名就鼻酸了",
+          "likes": 395
+        }
+      ]
+    },
+    {
+      "id": "h1_14",
+      "pool": "hot_1",
+      "category": "生活日常",
+      "sub_tag": "校园vlog",
+      "title": "晚自习回寝室点杯冰拿铁，打开笔记开启夜间复习",
+      "author": "南区图书馆常客",
+      "avatar_color": "#2E86C1",
+      "duration_sec": 44,
+      "likes_display": "6.8万",
+      "comments_display": "1140",
+      "cover_url": "/covers/h1_14.jpg",
+      "preview_summary": "晚上九点半顶着晚风走回宿舍，把打包好的冰拿铁摆在电脑旁，整理好手写笔记本、打开暖光台灯准备把今天没消化的高数题过一遍。没有花哨剪辑，记录下普通大学生安静踏实的睡前自习两小时。",
+      "sample_comments": [
+        {
+          "user": "明天不迟到",
+          "text": "好喜欢这种安静看人收拾桌面的视频",
+          "likes": 318
+        },
+        {
+          "user": "熬夜冠军",
+          "text": "同款台灯！赶ddl必备氛围",
+          "likes": 112
+        }
+      ]
+    },
+    {
+      "id": "h1_15",
+      "pool": "hot_1",
+      "category": "生活日常",
+      "sub_tag": "通勤日常",
+      "title": "早高峰八点零五分地铁实录，三分钟换乘全靠小跑",
+      "author": "二号线早班人",
+      "avatar_color": "#7F8C8D",
+      "duration_sec": 33,
+      "likes_display": "9.4万",
+      "comments_display": "2260",
+      "cover_url": "/covers/h1_15.jpg",
+      "preview_summary": "从租房楼下小跑冲进地铁口安检，跟着人流在换乘通道里见缝插针往前挪，踩着门关前两秒挤上车厢。出站再买一个两块五的豆沙包边走边吃，在打卡机变成绿灯的那一秒刚好按上指纹，真实还原上班族早晨。",
+      "sample_comments": [
+        {
+          "user": "早睡早起失败",
+          "text": "看画面我都开始呼吸急促了",
+          "likes": 546
+        },
+        {
+          "user": "豆浆配油条",
+          "text": "简直跟我每天早上一模一样",
+          "likes": 203
+        }
+      ]
+    },
+    {
+      "id": "h1_16",
+      "pool": "hot_1",
+      "category": "生活日常",
+      "sub_tag": "开箱日常",
+      "title": "攒了一周的十几个宿舍平价好物快递，一次性全拆完",
+      "author": "小满收纳屋",
+      "avatar_color": "#1ABC9C",
+      "duration_sec": 49,
+      "likes_display": "8.3万",
+      "comments_display": "1580",
+      "cover_url": "/covers/h1_16.jpg",
+      "preview_summary": "周末下午把阳台上堆了一周的纸箱搬回床边逐个拆封，有九块九的挂式垃圾桶、可折叠晾衣架、桌面数据线卡扣，也有翻车踩雷的小夜灯。边拆边实测安装效果，帮大家把真正好用的便宜小物和鸡肋产品分门别类列清楚。",
+      "sample_comments": [
+        {
+          "user": "宿舍小能手",
+          "text": "那个挂式垃圾桶看着挺能装啊",
+          "likes": 412
+        },
+        {
+          "user": "小鹿乱撞",
+          "text": "最爱看真实拆快递不带货的版本",
+          "likes": 156
+        }
+      ]
+    },
+    {
+      "id": "h1_17",
+      "pool": "hot_1",
+      "category": "音乐艺术",
+      "sub_tag": "街舞翻跳",
+      "title": "霓虹夜巷里的独舞卡点街舞，雨夜地面反光超有氛围",
+      "author": "夜色节拍社",
+      "avatar_color": "#8E44AD",
+      "duration_sec": 25,
+      "likes_display": "21.4万",
+      "comments_display": "4890",
+      "cover_url": "/covers/h1_17.jpg",
+      "preview_summary": "城市夜市霓虹灯牌刚刚亮起，穿宽松卫衣的舞者在湿润石板小巷里踩着热门电音重拍起舞。动作利落干净、震感卡点踩得一丝不差，配合巷尾闪烁灯牌和地面水渍倒影，短短二十几秒氛围直接拉满。",
+      "sample_comments": [
+        {
+          "user": "踩点狂魔",
+          "text": "鼓点卡进骨头里了，好丝滑",
+          "likes": 1340
+        },
+        {
+          "user": "霓虹灯下",
+          "text": "这巷子配上这个街舞质感绝了",
+          "likes": 421
+        }
+      ]
+    },
+    {
+      "id": "h1_18",
+      "pool": "hot_1",
+      "category": "音乐艺术",
+      "sub_tag": "热门翻跳",
+      "title": "卧室暖光串灯下活力翻跳热歌舞蹈，笑容太有感染力",
+      "author": "气泡水小禾",
+      "avatar_color": "#EC7063",
+      "duration_sec": 22,
+      "likes_display": "14.6万",
+      "comments_display": "2730",
+      "cover_url": "/covers/h1_18.jpg",
+      "preview_summary": "关掉主灯拉开软帘，床头暖黄小串灯把温馨卧室映得亮堂堂的。穿粉色卫衣的女孩对着镜头活力翻跳最近全网刷屏的轻快舞步，节奏明快又舒展，灿烂笑容配合抓耳旋律看一遍心情立刻变晴朗。",
+      "sample_comments": [
+        {
+          "user": "甜度超标",
+          "text": "笑起来太有感染力了循环十遍",
+          "likes": 780
+        },
+        {
+          "user": "学舞总顺拐",
+          "text": "慢放看了五遍手还是没跟上",
+          "likes": 248
+        }
+      ]
+    },
+    {
+      "id": "h1_19",
+      "pool": "hot_1",
+      "category": "音乐艺术",
+      "sub_tag": "街头清唱",
+      "title": "江边晚风里木吉他清唱《晴天》，大伙自觉坐成一圈",
+      "author": "渡口吉他手",
+      "avatar_color": "#3498DB",
+      "duration_sec": 47,
+      "likes_display": "28.9万",
+      "comments_display": "6910",
+      "cover_url": "/covers/h1_19.jpg",
+      "preview_summary": "夏末傍晚江堤石阶上，年轻吉他手借着小露营灯与对岸霓虹余晖弹起熟悉的前奏，开口第一句清亮干净。起初只有两三位散步路人驻足，唱到副歌时周围大伙轻轻跟着轻哼，把江边变成小型露天演唱会。",
+      "sample_comments": [
+        {
+          "user": "晚风吹过江面",
+          "text": "这种偶遇街头合唱也太浪漫了",
+          "likes": 1980
+        },
+        {
+          "user": "六弦琴",
+          "text": "没有修音反而最有夏天的味道",
+          "likes": 615
+        }
+      ]
+    },
+    {
+      "id": "h1_20",
+      "pool": "hot_1",
+      "category": "音乐艺术",
+      "sub_tag": "搞笑舞蹈",
+      "title": "三个男生傍晚天台广场合拍魔性热舞，齐刷刷卡点太洗脑",
+      "author": "B2天台男团",
+      "avatar_color": "#F39C12",
+      "duration_sec": 28,
+      "likes_display": "17.9万",
+      "comments_display": "4320",
+      "cover_url": "/covers/h1_20.jpg",
+      "preview_summary": "三名理工科男生傍晚下课后挤上教学楼露天广场拍热门男团舞挑战。三人穿着不同颜色卫衣站在暮色天空下，齐刷刷同步甩手卡点，表情极其认真严肃，搞笑和整齐奇妙地融在一起看几遍都停不下来。",
+      "sample_comments": [
+        {
+          "user": "今天没加练",
+          "text": "这三人是把高数公式拆成节拍练的吗",
+          "likes": 965
+        },
+        {
+          "user": "天台路人",
+          "text": "夕阳配这么严肃的齐舞反而更好笑",
+          "likes": 310
+        }
+      ]
+    },
+    {
+      "id": "h1_21",
+      "pool": "hot_1",
+      "category": "游戏",
+      "sub_tag": "FPS高光",
+      "title": "战术射击残局一打三，最后零点五秒拆包极限翻盘",
+      "author": "准星不漂移",
+      "avatar_color": "#2980B9",
+      "duration_sec": 35,
+      "likes_display": "12.4万",
+      "comments_display": "2680",
+      "cover_url": "/covers/h1_21.jpg",
+      "preview_summary": "关键赛点局队友在包点接连阵亡，屏幕上只剩孤身一人面对三名满状态对手。选手卡住烟雾边缘先听声辨位点掉两人，随后利用闪光弹骗出最后一名防守者位置，读秒结束前精准完成拆弹，直播间解说直接喊破音。",
+      "sample_comments": [
+        {
+          "user": "烟中恶鬼",
+          "text": "这波预瞄太稳了心态一点没慌",
+          "likes": 712
+        },
+        {
+          "user": "白银守门员",
+          "text": "我看会了，等会儿上号就送",
+          "likes": 294
+        }
+      ]
+    },
+    {
+      "id": "h1_22",
+      "pool": "hot_1",
+      "category": "游戏",
+      "sub_tag": "手游团战",
+      "title": "五排巅峰赛丝血绕后蹲草丛，一套连招反杀对面三人",
+      "author": "发育路老实人",
+      "avatar_color": "#1F618D",
+      "duration_sec": 31,
+      "likes_display": "15.1万",
+      "comments_display": "3450",
+      "cover_url": "/covers/h1_22.jpg",
+      "preview_summary": "大逆风局水晶只剩三分之一血量，操作画面里双手飞快轮盘走位、三指拖屏观察敌方视野，趁着对手中路推进过于靠前果断绕进侧翼草丛。闪现开团精准控住核心输出，配合队友反扑直接一波推平高地实现大翻盘。",
+      "sample_comments": [
+        {
+          "user": "打野不让蓝",
+          "text": "这手速看着都累，太强了",
+          "likes": 823
+        },
+        {
+          "user": "五排连跪中",
+          "text": "为什么别人的草丛里总能蹲到奇迹",
+          "likes": 276
+        }
+      ]
+    },
+    {
+      "id": "h1_23",
+      "pool": "hot_1",
+      "category": "影视纪实",
+      "sub_tag": "电影速看",
+      "title": "三分钟看懂冷门港风悬疑片，雨夜电话亭藏着真凶秘密",
+      "author": "午夜放映厅长",
+      "avatar_color": "#5B2C6F",
+      "duration_sec": 118,
+      "likes_display": "19.7万",
+      "comments_display": "4010",
+      "cover_url": "/covers/h1_23.jpg",
+      "preview_summary": "连夜暴雨的九龙老街霓虹闪烁，重案组探员追查连环失踪案却发现所有被害人都在同一座旧电话亭打过最后一通电话。解说抽丝剥茧梳理三条交错时间线，直到最后两分钟揭晓报警录音竟是嫌犯本人自导自演。",
+      "sample_comments": [
+        {
+          "user": "港片爱好者",
+          "text": "这种雨夜霓虹质感现在很少见了",
+          "likes": 910
+        },
+        {
+          "user": "剧透退散",
+          "text": "收藏了周末去把原片完整补一遍",
+          "likes": 338
+        }
+      ]
+    },
+    {
+      "id": "h1_24",
+      "pool": "hot_1",
+      "category": "影视纪实",
+      "sub_tag": "科幻解说",
+      "title": "五分钟速看硬核太空孤岛科幻片，宇航员舱门外竟是他自己",
+      "author": "星际片单君",
+      "avatar_color": "#D35400",
+      "duration_sec": 132,
+      "likes_display": "24.2万",
+      "comments_display": "5670",
+      "cover_url": "/covers/h1_24.jpg",
+      "preview_summary": "人类深空采矿站只剩一名值守宇航员在倒计时等待返航，不料某天舱外气闸警报骤响，监控画面里居然出现另一个穿着相同橙色宇航服的“自己”。视频紧凑拆解片中循环记忆伏笔，高能设定让人越看越入迷。",
+      "sample_comments": [
+        {
+          "user": "月球背面",
+          "text": "看过这部，细思极恐的后劲超大",
+          "likes": 1150
+        },
+        {
+          "user": "周末看片",
+          "text": "解说节奏真好一点不拖沓",
+          "likes": 402
+        }
+      ]
+    },
+    {
+      "id": "h2_01",
+      "pool": "hot_2",
+      "category": "搞笑娱乐",
+      "sub_tag": "街头整活",
+      "title": "地铁口故意慢动作假装拍时尚大片，路人淡定从头抢镜",
+      "author": "都市搞笑研究所",
+      "avatar_color": "#3498DB",
+      "duration_sec": 30,
+      "likes_display": "18.6万",
+      "comments_display": "4530",
+      "cover_url": "/covers/h2_01.jpg",
+      "preview_summary": "博主在早高峰地铁口架好手机踩着抒情音乐故意放慢走路节奏摆酷，本想拍出孤独都市主角氛围感。结果身后拎着煎饼果子的大哥面无表情一步步精准卡进镜头正中央，连吃两口还不忘对焦微微笑了一下。",
+      "sample_comments": [
+        {
+          "user": "煎饼多加脆",
+          "text": "大哥才是电影真正的主角哈哈",
+          "likes": 945
+        },
+        {
+          "user": "早八赶路人",
+          "text": "退了个性化以后首页刷到好多这种踩雷整活段子",
+          "likes": 318
+        }
+      ]
+    },
+    {
+      "id": "h2_02",
+      "pool": "hot_2",
+      "category": "搞笑娱乐",
+      "sub_tag": "情侣搞笑",
+      "title": "暴雨天情侣只带了一把巴掌大迷你伞，越让越淋湿",
+      "author": "土豆和番薯",
+      "avatar_color": "#E74C3C",
+      "duration_sec": 27,
+      "likes_display": "21.3万",
+      "comments_display": "5290",
+      "cover_url": "/covers/h2_02.jpg",
+      "preview_summary": "出门没看天气预报遇上阵雨，翻遍背包只找到一把促销送的超小折叠伞。两人互相客气把伞往对方头顶倾斜，结果十分钟走回家一看，男友右边肩膀和女友左边外套全湿透了，中间干爽的区域全遮在了空气上。",
+      "sample_comments": [
+        {
+          "user": "晴天娃娃",
+          "text": "好家伙，雨伞只保住了中间的空气",
+          "likes": 1120
+        },
+        {
+          "user": "奶茶去冰",
+          "text": "太真实了每次撑小伞都这样",
+          "likes": 389
+        }
+      ]
+    },
+    {
+      "id": "h2_03",
+      "pool": "hot_2",
+      "category": "搞笑娱乐",
+      "sub_tag": "职场整蛊",
+      "title": "趁同事去开会给电脑贴满黄色便利贴，回来还甩锅行政",
+      "author": "茶水间特工",
+      "avatar_color": "#F1C40F",
+      "duration_sec": 32,
+      "likes_display": "15.4万",
+      "comments_display": "3410",
+      "cover_url": "/covers/h2_03.jpg",
+      "preview_summary": "趁着邻桌同事进会议室开周会的二十分钟空档，几名坏心眼搭档联手用两百张黄色便利贴把他的显示器、键盘和茶杯裹得严严实实。等当事人一脸懵走回来时，大家还异口同声说“行政部刚搞的保密新规”。",
+      "sample_comments": [
+        {
+          "user": "工位发呆中",
+          "text": "行政部：这锅怎么又飞我头上了",
+          "likes": 768
+        },
+        {
+          "user": "周五下班快乐",
+          "text": "撕完这些便利贴直接快下班了",
+          "likes": 254
+        }
+      ]
+    },
+    {
+      "id": "h2_04",
+      "pool": "hot_2",
+      "category": "搞笑娱乐",
+      "sub_tag": "反差段子",
+      "title": "夜市摊主全程冷漠脸配合砍价，最后多送一盒烤冷面",
+      "author": "夜宵巡逻队",
+      "avatar_color": "#9B59B6",
+      "duration_sec": 35,
+      "likes_display": "19.8万",
+      "comments_display": "4780",
+      "cover_url": "/covers/h2_04.jpg",
+      "preview_summary": "年轻人故意模仿网络热梗对着夜市小摊老板各种花式套近乎砍价，老板全程双手抱胸、面无表情只回“不讲价”“少两块不行”。就在顾客尴尬准备扫码付全款时，冷面老板默默顺手多夹了一整份烤肠递过来。",
+      "sample_comments": [
+        {
+          "user": "蒜蓉辣酱",
+          "text": "外冷内热的东北老板实锤了",
+          "likes": 1054
+        },
+        {
+          "user": "夜市常驻选手",
+          "text": "哈哈哈哈嘴上不饶人手里挺实在",
+          "likes": 332
+        }
+      ]
+    },
+    {
+      "id": "h2_05",
+      "pool": "hot_2",
+      "category": "搞笑娱乐",
+      "sub_tag": "好友整蛊",
+      "title": "两人躲在车里偷偷炫零食，互相吐槽笑到停不下来",
+      "author": "副驾吃货团",
+      "avatar_color": "#E67E22",
+      "duration_sec": 25,
+      "likes_display": "13.2万",
+      "comments_display": "2840",
+      "cover_url": "/covers/h2_05.jpg",
+      "preview_summary": "刚立下Flag今天开始严格控制饮食，转头两好朋友就躲进停车场前排座位，偷偷拆开薯片和卤味袋子准备开炫。刚拍张合影准备留念，两人看着彼此鬼鬼祟祟的表情突然默契破防，在车里笑得前仰后合。",
+      "sample_comments": [
+        {
+          "user": "减脂从明天开始",
+          "text": "笑喷了，这俩人表情完全同步",
+          "likes": 625
+        },
+        {
+          "user": "快乐肥宅水",
+          "text": "减脂誓言从来撑不过三小时",
+          "likes": 197
+        }
+      ]
+    },
+    {
+      "id": "h2_06",
+      "pool": "hot_2",
+      "category": "搞笑娱乐",
+      "sub_tag": "翻车日常",
+      "title": "想在公园单车漂移帅一把，结果连人带车滑进草坪",
+      "author": "公园慢跑侠",
+      "avatar_color": "#2ECC71",
+      "duration_sec": 23,
+      "likes_display": "16.9万",
+      "comments_display": "3980",
+      "cover_url": "/covers/h2_06.jpg",
+      "preview_summary": "在公园林荫道上对着朋友镜头夸口要演示单手帅气漂移急刹，加速冲过来刚压弯就遇到地面一层落叶。车尾直接甩出九十度横着滑进路边花坛边缘，幸好草坪够软人一点没事，但帅气人设当场碎了一地。",
+      "sample_comments": [
+        {
+          "user": "草地质量不错",
+          "text": "前面有多自信后面就有多狼狈",
+          "likes": 874
+        },
+        {
+          "user": "风一样的男子",
+          "text": "还好落叶厚，不算太疼哈哈哈",
+          "likes": 261
+        }
+      ]
+    },
+    {
+      "id": "h2_07",
+      "pool": "hot_2",
+      "category": "搞笑娱乐",
+      "sub_tag": "家庭情景剧",
+      "title": "半夜打游戏笑声太大，老妈拎着扫把蹲在门外等我",
+      "author": "小明在家挨训",
+      "avatar_color": "#16A085",
+      "duration_sec": 37,
+      "likes_display": "24.1万",
+      "comments_display": "6120",
+      "cover_url": "/covers/h2_07.jpg",
+      "preview_summary": "凌晨一点半戴着降噪耳机跟队友语音开黑，完全没意识到自己喊拆塔的声音震天响。打完这一把心满意足推开房门准备去喝水，只见老妈举着大扫把站在客厅灯下微笑凝视，下一秒立刻熟练蹲回门后装作早已熟睡。",
+      "sample_comments": [
+        {
+          "user": "降噪耳机害人",
+          "text": "戴上耳机以后总以为自己说话很小声",
+          "likes": 1390
+        },
+        {
+          "user": "关灯睡觉",
+          "text": "关了推荐真的很容易刷到一波接一波的职场和家庭搞笑剧",
+          "likes": 456
+        }
+      ]
+    },
+    {
+      "id": "h2_08",
+      "pool": "hot_2",
+      "category": "搞笑娱乐",
+      "sub_tag": "校园段子",
+      "title": "考前在图书馆小声互相抽背重点，越背越离谱差点笑喷",
+      "author": "自习室角落",
+      "avatar_color": "#34495E",
+      "duration_sec": 33,
+      "likes_display": "14.5万",
+      "comments_display": "3170",
+      "cover_url": "/covers/h2_08.jpg",
+      "preview_summary": "期末周图书馆里安静得掉根针都能听见，两位复习到神志不清的女生用气声对着讲义互相提问简答题。结果一方把专业名词记成菜名，另一方居然还一本正经点头附和，两人死死捂着嘴不敢发出声音差点憋出内伤。",
+      "sample_comments": [
+        {
+          "user": "期末周状态",
+          "text": "复习到深夜脑子真的会乱连线",
+          "likes": 742
+        },
+        {
+          "user": "图书馆三楼",
+          "text": "最怕搭子突然笑得停不下来传染全桌",
+          "likes": 228
+        }
+      ]
+    },
+    {
+      "id": "h2_09",
+      "pool": "hot_2",
+      "category": "搞笑娱乐",
+      "sub_tag": "店铺整活",
+      "title": "跟理发师说稍微修一点点，他默默掏出半米长巨剪",
+      "author": "Tony老师的魔法",
+      "avatar_color": "#7D3C98",
+      "duration_sec": 26,
+      "likes_display": "17.7万",
+      "comments_display": "4360",
+      "cover_url": "/covers/h2_09.jpg",
+      "preview_summary": "坐上理发椅谨慎叮嘱“两边千万别推太高就稍微修短一点点”，理发师满口答应“放心我最懂一点点”，随后转身从柜台下面缓缓抽出一把半米长的道具大剪刀。镜子里的顾客瞬间瞳孔地震，慌忙捂住刘海求饶。",
+      "sample_comments": [
+        {
+          "user": "刘海保卫战",
+          "text": "这把剪刀一下去直接免洗头一个月",
+          "likes": 915
+        },
+        {
+          "user": "发际线预警",
+          "text": "Tony眼里的亿点点太可怕了",
+          "likes": 289
+        }
+      ]
+    },
+    {
+      "id": "h2_10",
+      "pool": "hot_2",
+      "category": "搞笑娱乐",
+      "sub_tag": "萌宠配音",
+      "title": "给抱在怀里戴墨镜的大胖橘配相亲发言，气场瞬间两米八",
+      "author": "阿猫配音工坊",
+      "avatar_color": "#D35400",
+      "duration_sec": 28,
+      "likes_display": "20.4万",
+      "comments_display": "4910",
+      "cover_url": "/covers/h2_10.jpg",
+      "preview_summary": "把主人抱在沙发上晒太阳、戴着小圆墨镜的大橘猫视频配上一段沉稳磁性播音腔自述择偶标准：“名下三套猫爬架，冻干自由，唯一要求是摸肚皮不超过三下”。反差感拉满，看得人直呼毫无违和。",
+      "sample_comments": [
+        {
+          "user": "猫粮赞助商",
+          "text": "这气势我都不敢轻易问它身价",
+          "likes": 1105
+        },
+        {
+          "user": "小鱼干批发",
+          "text": "墨镜一戴谁也不爱哈哈哈",
+          "likes": 374
+        }
+      ]
+    },
+    {
+      "id": "h2_11",
+      "pool": "hot_2",
+      "category": "情感社会",
+      "sub_tag": "城市微光",
+      "title": "凌晨两点便利店偶遇冒雨跑单的外卖员，暖光下互道辛苦",
+      "author": "便利店观察日记",
+      "avatar_color": "#2C3E50",
+      "duration_sec": 54,
+      "likes_display": "16.2万",
+      "comments_display": "4250",
+      "cover_url": "/covers/h2_11.jpg",
+      "preview_summary": "深夜下起冷雨，24小时便利店玻璃窗外透出暖黄灯光。视频记录下刚刚跑完宵夜单的外卖骑手在店里买了一碗热关东煮和一块面包，店员顺手多送了一杯热水，两个萍水相逢的打工人轻声碰杯道了句“注意安全”。",
+      "sample_comments": [
+        {
+          "user": "夜晚的城市",
+          "text": "每个人都在用力生活，看着特别触动",
+          "likes": 1240
+        },
+        {
+          "user": "关东煮萝卜",
+          "text": "深夜亮着灯的便利店真的很有安全感",
+          "likes": 412
+        }
+      ]
+    },
+    {
+      "id": "h2_12",
+      "pool": "hot_2",
+      "category": "情感社会",
+      "sub_tag": "友情访谈",
+      "title": "凌晨街边烧烤摊和发小聊现状，原来大家都没那么从容",
+      "author": "老街烟火记录",
+      "avatar_color": "#A93226",
+      "duration_sec": 68,
+      "likes_display": "12.8万",
+      "comments_display": "3520",
+      "cover_url": "/covers/h2_12.jpg",
+      "preview_summary": "多年没见的大学室友出差经过这座城市，半夜十一点半约在路边烧烤摊点了两把肉串和几瓶汽水。褪去朋友圈里光鲜的日常，两人聊起工作瓶颈、婚恋催促与健康体检报告，坦诚地说出“其实我也在硬扛”反而轻松了许多。",
+      "sample_comments": [
+        {
+          "user": "老同学好久不见",
+          "text": "真正的朋友面前才敢承认自己过得普通",
+          "likes": 890
+        },
+        {
+          "user": "碳水快乐",
+          "text": "越长大越需要这种不讲虚话的聚会",
+          "likes": 318
+        }
+      ]
+    },
+    {
+      "id": "h2_13",
+      "pool": "hot_2",
+      "category": "情感社会",
+      "sub_tag": "百态群像",
+      "title": "清晨六点半的火车站进站口，每一件大行李箱里都是牵挂",
+      "author": "站台微纪录",
+      "avatar_color": "#5499C7",
+      "duration_sec": 61,
+      "likes_display": "14.1万",
+      "comments_display": "3180",
+      "cover_url": "/covers/h2_13.jpg",
+      "preview_summary": "国庆节假期末尾的清晨，火车站广场还泛着微凉晨雾。镜头对准检票口匆忙告别的人群：帮女儿把塞满土特产的编织袋扛上肩头的父亲，拎着电脑包频频回头的年轻人，短短几十秒藏着最朴素的中国式亲情。",
+      "sample_comments": [
+        {
+          "user": "返程列车",
+          "text": "每次拖着沉甸甸的箱子回学校都舍不得",
+          "likes": 1030
+        },
+        {
+          "user": "家乡味道",
+          "text": "父母总怕你在外面吃不饱穿不暖",
+          "likes": 365
+        }
+      ]
+    },
+    {
+      "id": "h2_14",
+      "pool": "hot_2",
+      "category": "生活日常",
+      "sub_tag": "周末居家",
+      "title": "周末早上在厨房做一杯自制冰拿铁，十分钟搞定早午餐",
+      "author": "租房生活家林夏",
+      "avatar_color": "#784212",
+      "duration_sec": 41,
+      "likes_display": "7.9万",
+      "comments_display": "1390",
+      "cover_url": "/covers/h2_14.jpg",
+      "preview_summary": "难得没有早课的周六上午，拉开厨房窗帘让阳光洒在台面上。倒满冰块、缓缓注入浓缩咖啡与鲜牛奶看分层晕开，顺便用平底锅煎两片吐司和溏心蛋，用简单舒服的仪式感开启不赶时间的一天。",
+      "sample_comments": [
+        {
+          "user": "冰块叮当响",
+          "text": "看着牛奶倒进去那一下太解压了",
+          "likes": 384
+        },
+        {
+          "user": "早午餐爱好者",
+          "text": "周末在家这样吃一顿真的很幸福",
+          "likes": 145
+        }
+      ]
+    },
+    {
+      "id": "h2_15",
+      "pool": "hot_2",
+      "category": "生活日常",
+      "sub_tag": "烟火早市",
+      "title": "清晨七点逛小区菜市场，三十块钱买齐三菜一汤全部食材",
+      "author": "小城买菜地图",
+      "avatar_color": "#27AE60",
+      "duration_sec": 46,
+      "likes_display": "10.7万",
+      "comments_display": "2140",
+      "cover_url": "/covers/h2_15.jpg",
+      "preview_summary": "拎着帆布袋钻进热闹的早市巷口，两块钱一把的青菜带着露水，五块钱一斤的西红柿挑了四个，又顺带称了半斤猪里脊和一块水豆腐。跟着摊主阿婆讨教挑丝瓜的小窍门，满满烟火气扑面而来，物价感人。",
+      "sample_comments": [
+        {
+          "user": "菜市场治愈一切",
+          "text": "每次心情不好去菜市场转一圈就好了",
+          "likes": 612
+        },
+        {
+          "user": "今天吃番茄炒蛋",
+          "text": "这物价在我这儿只能买半个西瓜",
+          "likes": 229
+        }
+      ]
+    },
+    {
+      "id": "h2_16",
+      "pool": "hot_2",
+      "category": "生活日常",
+      "sub_tag": "萌宠vlog",
+      "title": "家里金毛每天准点蹲在不锈钢食盆前，眼神像在催开饭",
+      "author": "大金毛布丁",
+      "avatar_color": "#F39C12",
+      "duration_sec": 29,
+      "likes_display": "18.4万",
+      "comments_display": "3760",
+      "cover_url": "/covers/h2_16.jpg",
+      "preview_summary": "刚到下午五点二十九分，金毛布丁就准时端坐在空饭盆面前一动不动，只要主人经过客厅就立刻摇起尾巴配合轻轻哼唧。拿手机记录它从期待、委屈歪头到终于听到倒粮声瞬间起飞的搞笑全过程，实在太可爱。",
+      "sample_comments": [
+        {
+          "user": "狗子比闹钟准",
+          "text": "它脑子里是不是内置了原子钟哈哈",
+          "likes": 970
+        },
+        {
+          "user": "云吸狗专业户",
+          "text": "歪头那一下心都化了",
+          "likes": 314
+        }
+      ]
+    },
+    {
+      "id": "h2_17",
+      "pool": "hot_2",
+      "category": "音乐艺术",
+      "sub_tag": "人声翻唱",
+      "title": "戴上大耳机录音棚一镜到底清唱热歌副歌，开口鸡皮疙瘩",
+      "author": "录音棚里的阿宁",
+      "avatar_color": "#8E44AD",
+      "duration_sec": 34,
+      "likes_display": "23.5万",
+      "comments_display": "5480",
+      "cover_url": "/covers/h2_17.jpg",
+      "preview_summary": "在灯光柔和的紧凑录音室里，歌手戴上监听耳机面对防喷罩麦架一镜到底演唱近期最火的抒情流行副歌。前半段用气声娓娓道来，副歌部分突然推满胸腔共鸣，真假音切换自然干净，几乎听不出后期修饰痕迹。",
+      "sample_comments": [
+        {
+          "user": "耳机党福利",
+          "text": "戴耳机听低音质感太绝了",
+          "likes": 1420
+        },
+        {
+          "user": "循环歌单+1",
+          "text": "求完整版什么时候上架音乐平台",
+          "likes": 476
+        }
+      ]
+    },
+    {
+      "id": "h2_18",
+      "pool": "hot_2",
+      "category": "音乐艺术",
+      "sub_tag": "天台编舞",
+      "title": "黄昏天台晚霞下的流行热曲齐舞，逆光剪影氛围拉满",
+      "author": "夕阳排舞厅",
+      "avatar_color": "#E67E22",
+      "duration_sec": 28,
+      "likes_display": "19.2万",
+      "comments_display": "4130",
+      "cover_url": "/covers/h2_18.jpg",
+      "preview_summary": "趁着傍晚六点橘粉色晚霞铺满天际，三名舞者在老楼天台空地上架起三脚架记录下这段刚排完的编舞。城市楼宇轮廓在暮色中渐次亮灯，流畅的手臂波浪动作与晚霞光影交叠，随手一帧都能直接截图当壁纸。",
+      "sample_comments": [
+        {
+          "user": "落日余晖",
+          "text": "这光影和鼓点也太搭了吧",
+          "likes": 1060
+        },
+        {
+          "user": "天台风景线",
+          "text": "好喜欢傍晚在天台跳舞的自由感",
+          "likes": 342
+        }
+      ]
+    },
+    {
+      "id": "h2_19",
+      "pool": "hot_2",
+      "category": "音乐艺术",
+      "sub_tag": "电音混音",
+      "title": "用经典华语前奏无缝混音热门舞曲，打碟衔接丝滑炸场",
+      "author": "夜幕节拍DJ-K",
+      "avatar_color": "#9B59B6",
+      "duration_sec": 31,
+      "likes_display": "16.1万",
+      "comments_display": "3690",
+      "cover_url": "/covers/h2_19.jpg",
+      "preview_summary": "在紫色迷幻灯光下的桌面打碟机前，DJ先放出一段人尽皆知的怀旧旋律作为铺垫，手指在搓盘与推子上快速切换卡点，倒数四拍后猛然落入高燃电子节拍。复古人声与现代低音鼓点意外合拍，评论区直呼停不下来。",
+      "sample_comments": [
+        {
+          "user": "跑操专用BGM",
+          "text": "这一段衔接我直接头皮发麻",
+          "likes": 865
+        },
+        {
+          "user": "夜跑听歌",
+          "text": "明天三公里配速全靠这首带飞",
+          "likes": 291
+        }
+      ]
+    },
+    {
+      "id": "h2_20",
+      "pool": "hot_2",
+      "category": "音乐艺术",
+      "sub_tag": "民谣弹唱",
+      "title": "午后阳光斜照在窗台上，一把尤克里里轻唱夏日民谣",
+      "author": "南窗小调",
+      "avatar_color": "#1ABC9C",
+      "duration_sec": 39,
+      "likes_display": "13.5万",
+      "comments_display": "2640",
+      "cover_url": "/covers/h2_20.jpg",
+      "preview_summary": "微风吹动白色纱帘，午后两点半的斜阳把木地板照得暖洋洋的。博主抱着小巧的木质尤克里里靠在窗边，扫弦轻快松弛，唱起节奏温柔的夏日热单，整段视频像喝了一口加冰气泡柠檬水般清爽。",
+      "sample_comments": [
+        {
+          "user": "下午茶时间",
+          "text": "听完烦躁一下子散了一半",
+          "likes": 698
+        },
+        {
+          "user": "尤克里里新手",
+          "text": "求一个左手按弦和弦谱子谢谢",
+          "likes": 217
+        }
+      ]
+    },
+    {
+      "id": "h2_21",
+      "pool": "hot_2",
+      "category": "游戏",
+      "sub_tag": "动作RPG",
+      "title": "动作大作高难隐藏Boss无伤弹反通关，每一下打铁都解压",
+      "author": "只狼不吃药",
+      "avatar_color": "#C0392B",
+      "duration_sec": 45,
+      "likes_display": "14.9万",
+      "comments_display": "3380",
+      "cover_url": "/covers/h2_21.jpg",
+      "preview_summary": "面对攻击频率极高、二阶段还会变招的隐藏武士Boss，博主带曲面屏实战录屏演示全套完美格挡节奏。连招火花伴随着清脆金属弹反声不断闪烁，最后一记处决收尾行云流水，连看十遍都觉得十分舒畅。",
+      "sample_comments": [
+        {
+          "user": "受苦玩家报道",
+          "text": "卡了我三晚上的怪在他手里跟木桩一样",
+          "likes": 890
+        },
+        {
+          "user": "打铁爱好者",
+          "text": "这叮叮当当的节奏听着真舒服",
+          "likes": 312
+        }
+      ]
+    },
+    {
+      "id": "h2_22",
+      "pool": "hot_2",
+      "category": "游戏",
+      "sub_tag": "竞速高光",
+      "title": "掌机模拟赛车发卡弯贴墙漂移超车，最后半圈绝杀第一",
+      "author": "弯道刹车慢半拍",
+      "avatar_color": "#2980B9",
+      "duration_sec": 29,
+      "likes_display": "11.8万",
+      "comments_display": "2390",
+      "cover_url": "/covers/h2_22.jpg",
+      "preview_summary": "狭窄山道赛程进入最后一圈，主角操控的赛车仍落后领跑车辆两个身位。面对连续三个急转弯果断放弃常规减速线路，用极限手刹漂移贴着护栏内侧切入超车线，在冲线前零点一秒完成反超夺冠。",
+      "sample_comments": [
+        {
+          "user": "秋名山学徒",
+          "text": "贴护栏那一下差点以为要撞废了",
+          "likes": 640
+        },
+        {
+          "user": "掌机党集合",
+          "text": "便携机器跑这画质居然挺流畅",
+          "likes": 195
+        }
+      ]
+    },
+    {
+      "id": "h2_23",
+      "pool": "hot_2",
+      "category": "影视纪实",
+      "sub_tag": "剧集解说",
+      "title": "一口气追完冷门高分古装悬疑短剧，雪夜宫灯下全是伏笔",
+      "author": "古装追剧笔记",
+      "avatar_color": "#7B241C",
+      "duration_sec": 126,
+      "likes_display": "18.3万",
+      "comments_display": "3940",
+      "cover_url": "/covers/h2_23.jpg",
+      "preview_summary": "鹅毛大雪夜里朱红宫墙悬挂的灯笼接连熄灭，刚上任的小小司库官无意间翻出一本十年前的失踪卷宗。视频梳理开篇三集埋下的账本暗码与证词矛盾，每一句看似寻常的对话竟然都指向同一场旧案。",
+      "sample_comments": [
+        {
+          "user": "喜欢古装悬疑",
+          "text": "终于不是工业糖精了，剧情真扎实",
+          "likes": 972
+        },
+        {
+          "user": "雪夜美学",
+          "text": "这剧的冷暖色调对比拍得太美了",
+          "likes": 351
+        }
+      ]
+    },
+    {
+      "id": "h2_24",
+      "pool": "hot_2",
+      "category": "影视纪实",
+      "sub_tag": "电影解说",
+      "title": "高能律政悬疑片深度梳理，最后三分钟证词推翻全案定论",
+      "author": "十分钟影院",
+      "avatar_color": "#424949",
+      "duration_sec": 115,
+      "likes_display": "22.6万",
+      "comments_display": "5120",
+      "cover_url": "/covers/h2_24.jpg",
+      "preview_summary": "看似铁证如山的一宗密室财务案在法庭宣判前最后五分钟突生波折，辩护律师当庭回放一段被忽略的走廊监控时间戳。解说紧扣庭审交锋细节逐帧剖析逻辑漏洞，法槌落下时的反转让人忍不住拍案叫绝。",
+      "sample_comments": [
+        {
+          "user": "推理迷必看",
+          "text": "前面没注意时间戳细节，听到反转吓一跳",
+          "likes": 1190
+        },
+        {
+          "user": "法庭片粉",
+          "text": "台词交锋看着比打戏还过瘾",
+          "likes": 408
+        }
+      ]
+    },
+    {
+      "id": "b_01",
+      "pool": "balanced",
+      "category": "知识科普",
+      "sub_tag": "流体力学",
+      "title": "高速摄影下的水滴皇冠溅射：表面张力如何塑造球面液滴",
+      "author": "微距自然课",
+      "avatar_color": "#2E86C1",
+      "duration_sec": 68,
+      "likes_display": "6.4万",
+      "comments_display": "1420",
+      "cover_url": "/covers/b_01.jpg",
+      "preview_summary": "用每秒数千帧的高速微距镜头定格水滴撞击平静液面的瞬间，记录下皇冠状飞沫腾空并在表面张力拉扯下重新缩成晶莹球体的全过程。结合光线在球面水珠中的折射变化，直观展示流体力学隐藏的对称美感。",
+      "sample_comments": [
+        {
+          "user": "物理课代表",
+          "text": "水滴反弹悬空那一瞬间的光线折射太惊艳了",
+          "likes": 512
+        },
+        {
+          "user": "微距摄影爱好者",
+          "text": "慢动作放出来每颗小水珠都像水晶",
+          "likes": 184
+        }
+      ]
+    },
+    {
+      "id": "b_02",
+      "pool": "balanced",
+      "category": "知识科普",
+      "sub_tag": "天文探索",
+      "title": "红外望远镜拍到的星云创生之柱里，新恒星到底怎么诞生",
+      "author": "深空观测站",
+      "avatar_color": "#5B2C6F",
+      "duration_sec": 95,
+      "likes_display": "11.8万",
+      "comments_display": "2670",
+      "cover_url": "/covers/b_02.jpg",
+      "preview_summary": "把可见光与近红外波段观测图像逐层叠加，带你穿过遮挡视线的稠密宇宙尘埃云，看清内部正在引力坍缩的高密度气体团块。用通俗尺度比喻讲解一光年尘埃柱在百万年尺度上如何点燃年轻恒星。",
+      "sample_comments": [
+        {
+          "user": "抬头看星星",
+          "text": "每次看星云尺度都会觉得人类好渺小",
+          "likes": 845
+        },
+        {
+          "user": "科普粉",
+          "text": "可见光和红外的对比一下子就看懂原理了",
+          "likes": 293
+        }
+      ]
+    },
+    {
+      "id": "b_03",
+      "pool": "balanced",
+      "category": "知识科普",
+      "sub_tag": "光学物理",
+      "title": "三棱镜色散实验背后的密码：为什么晴朗天空不是紫色的",
+      "author": "实验台小王",
+      "avatar_color": "#1ABC9C",
+      "duration_sec": 76,
+      "likes_display": "8.9万",
+      "comments_display": "1950",
+      "cover_url": "/covers/b_03.jpg",
+      "preview_summary": "在暗室桌面摆好一盏白光手电和一块玻璃三棱镜，现场演示七色光按不同折射率展开的物理实验，进一步引出瑞利散射与波长四次方的关系。原来短波蓝紫光散射极强，而人眼视锥细胞对蓝光更敏感才造就湛蓝天空。",
+      "sample_comments": [
+        {
+          "user": "高中物理回忆",
+          "text": "一直以为紫光波长更短应该天是紫的，终于懂了",
+          "likes": 674
+        },
+        {
+          "user": "光影爱好者",
+          "text": "讲得特别清楚，三分钟搞定一个冷知识",
+          "likes": 241
+        }
+      ]
+    },
+    {
+      "id": "b_04",
+      "pool": "balanced",
+      "category": "人文历史",
+      "sub_tag": "古建工艺",
+      "title": "不用一颗铁钉的千年木塔如何抗住大地震？实景拆解斗拱结构",
+      "author": "古建梁柱志",
+      "avatar_color": "#A04000",
+      "duration_sec": 104,
+      "likes_display": "13.2万",
+      "comments_display": "3120",
+      "cover_url": "/covers/b_04.jpg",
+      "preview_summary": "晨雾缭绕中仰拍千年辽宋风格高塔的飞檐与层叠木构，结合近景逐层说明柱头科、铺作层与榫卯咬合如何把屋顶巨大荷载分散传递。正是这组看似松动的木质弹簧减震层，让高塔历经多次强震依然稳立至今。",
+      "sample_comments": [
+        {
+          "user": "斗拱迷",
+          "text": "古人的结构力学智慧放在今天看也太震撼",
+          "likes": 1020
+        },
+        {
+          "user": "想去山西看古建",
+          "text": "下次去实地一定要带望远镜抬头看铺作",
+          "likes": 358
+        }
+      ]
+    },
+    {
+      "id": "b_05",
+      "pool": "balanced",
+      "category": "人文历史",
+      "sub_tag": "文物考古",
+      "title": "商周青铜器上繁复精细的饕餮纹，没有车床怎么铸出来的",
+      "author": "博物馆守夜人",
+      "avatar_color": "#7D6608",
+      "duration_sec": 88,
+      "likes_display": "9.7万",
+      "comments_display": "2180",
+      "cover_url": "/covers/b_05.jpg",
+      "preview_summary": "在博物馆展厅聚光灯下近距离观摩馆藏青铜礼器，细数器壁上密如发丝的云雷纹与浮雕兽面。视频对比还原了古代工匠制泥模、翻外范、拼合浇注铜液的块范法流程，解开三千多年前高精度铸造的工艺谜题。",
+      "sample_comments": [
+        {
+          "user": "青铜器爱好者",
+          "text": "细节放大看真的鸡皮疙瘩都要起来了",
+          "likes": 732
+        },
+        {
+          "user": "周末逛博物馆",
+          "text": "看完才知道范铸法比想象中复杂这么多",
+          "likes": 264
+        }
+      ]
+    },
+    {
+      "id": "b_06",
+      "pool": "balanced",
+      "category": "人文历史",
+      "sub_tag": "古籍修复",
+      "title": "脆得像枯叶的百年古字画卷轴，修复师怎么一点点救回来",
+      "author": "纸寿千年工作室",
+      "avatar_color": "#873600",
+      "duration_sec": 112,
+      "likes_display": "10.5万",
+      "comments_display": "2490",
+      "cover_url": "/covers/b_06.jpg",
+      "preview_summary": "镜头推进古书画修复工作台，老师傅手持细竹起子与软毛排笔，在潮润案板上一点点揭除老化发黄的旧背纸。视频展示清洗去污、找色补全、重装托裱的全程细节，让观众真切感受到传统文物修复的屏息耐心。",
+      "sample_comments": [
+        {
+          "user": "修旧如旧",
+          "text": "手稍微抖一下都完蛋，这定力太强了",
+          "likes": 814
+        },
+        {
+          "user": "书法习字人",
+          "text": "看老师傅刷浆糊揭纸莫名超级解压",
+          "likes": 297
+        }
+      ]
+    },
+    {
+      "id": "b_07",
+      "pool": "balanced",
+      "category": "自然旅行",
+      "sub_tag": "高原徒步",
+      "title": "凌晨出发翻过海拔四千五百米垭口，日出照亮冰川碧湖",
+      "author": "川西行记阿远",
+      "avatar_color": "#1F618D",
+      "duration_sec": 64,
+      "likes_display": "15.6万",
+      "comments_display": "3420",
+      "cover_url": "/covers/b_07.jpg",
+      "preview_summary": "凌晨四点打着头灯踏着碎石坡往上攀登，高反加上零下气温每一步都呼吸沉重。当终于站在垭口迎接第一缕金光破开云层洒在雪峰与翡翠色高山湖泊上，整片山谷仿佛瞬间被点亮，所有的疲惫在那一刻都值得。",
+      "sample_comments": [
+        {
+          "user": "想去川西",
+          "text": "雪山映在碧绿湖水里的瞬间太震撼了",
+          "likes": 1160
+        },
+        {
+          "user": "徒步新人",
+          "text": "凌晨爬坡确实崩溃但看到日出真会想哭",
+          "likes": 389
+        }
+      ]
+    },
+    {
+      "id": "b_08",
+      "pool": "balanced",
+      "category": "自然旅行",
+      "sub_tag": "地质奇观",
+      "title": "航拍清晨喀斯特峰林云海翻涌，每一帧都像会动的水墨画",
+      "author": "山河慢镜头",
+      "avatar_color": "#148F77",
+      "duration_sec": 56,
+      "likes_display": "12.9万",
+      "comments_display": "2560",
+      "cover_url": "/covers/b_08.jpg",
+      "preview_summary": "日出前十五分钟升起无人机穿越厚重谷雾，云海像白色潮水一样漫过连绵拔地而起的喀斯特石灰岩峰林。随着朝阳升高，青灰山峦渐渐染上金边，从高空俯瞰方才读懂为什么古代山水画总喜欢留白。",
+      "sample_comments": [
+        {
+          "user": "地理爱好者",
+          "text": "原来古代山水画真的不是瞎画，是写实！",
+          "likes": 940
+        },
+        {
+          "user": "云海收集者",
+          "text": "云雾贴着山峰流动的节奏太仙了",
+          "likes": 302
+        }
+      ]
+    },
+    {
+      "id": "b_09",
+      "pool": "balanced",
+      "category": "自然旅行",
+      "sub_tag": "公路旅行",
+      "title": "沿着日落悬崖海岸公路自驾，一边是绝壁一边是深蓝大海",
+      "author": "环海里程表",
+      "avatar_color": "#D35400",
+      "duration_sec": 59,
+      "likes_display": "11.3万",
+      "comments_display": "2310",
+      "cover_url": "/covers/b_09.jpg",
+      "preview_summary": "傍晚五点车窗摇下，海风混着咸湿气息扑面而来。车辆沿着依山势蜿蜒的悬崖沿海公路缓缓驶向远方灯塔，金色夕阳在浪花与礁石间碎成一片闪烁光斑，没有急促配乐，只留海浪和引擎轻声陪伴。",
+      "sample_comments": [
+        {
+          "user": "自驾愿望清单",
+          "text": "好想休假约上朋友去开这段海边公路",
+          "likes": 785
+        },
+        {
+          "user": "听海的人",
+          "text": "夕阳照在海面上的金色反光太治愈了",
+          "likes": 248
+        }
+      ]
+    },
+    {
+      "id": "b_10",
+      "pool": "balanced",
+      "category": "科技数码",
+      "sub_tag": "芯片制造",
+      "title": "一块十二英寸晶圆要经历上千道工序，芯片光刻到底难在哪",
+      "author": "微观硅谷",
+      "avatar_color": "#2C3E50",
+      "duration_sec": 98,
+      "likes_display": "14.3万",
+      "comments_display": "3290",
+      "cover_url": "/covers/b_10.jpg",
+      "preview_summary": "微距视角下，洁净室灯光照在镜面般光滑的硅晶圆上折射出彩虹般光栅。视频用浅显比喻解释薄膜沉积、光刻胶涂覆、极紫外曝光与离子注入的核心步骤，带你理解指甲盖大小的芯片为何能塞进数百亿颗晶体管。",
+      "sample_comments": [
+        {
+          "user": "微电子在读",
+          "text": "从涂胶到刻蚀讲得太直观了，新手也能懂",
+          "likes": 1080
+        },
+        {
+          "user": "科技小白",
+          "text": "看到晶圆上面的彩虹纹才觉得真是工业艺术",
+          "likes": 362
+        }
+      ]
+    },
+    {
+      "id": "b_11",
+      "pool": "balanced",
+      "category": "科技数码",
+      "sub_tag": "精密机械",
+      "title": "拆解半个世纪前的全手动机械镜头，每一枚铜齿都是精密美学",
+      "author": "暗房修理工",
+      "avatar_color": "#566573",
+      "duration_sec": 84,
+      "likes_display": "8.7万",
+      "comments_display": "1760",
+      "cover_url": "/covers/b_11.jpg",
+      "preview_summary": "工作台上整齐码放着精密螺丝刀与镊子，老师傅逐颗拧下五十年前老式定焦镜头上的黄铜镜筒、光圈叶片与阻尼对焦环。清理掉发粘老化的陈年润滑脂后重新组装调试，体验全机械时代没有一颗芯片的丝滑手感。",
+      "sample_comments": [
+        {
+          "user": "老镜头玩家",
+          "text": "光圈叶片合拢的机械感现代电子头给不了",
+          "likes": 635
+        },
+        {
+          "user": "强迫症舒适",
+          "text": "零件摆成一排强迫症表示极度舒爽",
+          "likes": 219
+        }
+      ]
+    },
+    {
+      "id": "b_12",
+      "pool": "balanced",
+      "category": "科技数码",
+      "sub_tag": "机器人控制",
+      "title": "六轴工业机械臂如何做到零误差抓放？图解逆运动学控制",
+      "author": "机器人实验室",
+      "avatar_color": "#2874A6",
+      "duration_sec": 91,
+      "likes_display": "9.5万",
+      "comments_display": "2040",
+      "cover_url": "/covers/b_12.jpg",
+      "preview_summary": "白色洁净实验室内，多关节机械臂以几乎无声的精准轨迹夹起毫米级电子元件。视频从末端目标位姿反推六个关节电机转角讲起，解释PID闭环控制和力反馈传感器如何协同抑制高速运动时的末端抖动。",
+      "sample_comments": [
+        {
+          "user": "自动化专业",
+          "text": "刚学完机器人学坐标变换，看到实物超亲切",
+          "likes": 715
+        },
+        {
+          "user": "控制工程人",
+          "text": "末端稳得像静止一样，这阻尼调得真好",
+          "likes": 238
+        }
+      ]
+    },
+    {
+      "id": "b_13",
+      "pool": "balanced",
+      "category": "音乐艺术",
+      "sub_tag": "室内乐解析",
+      "title": "当小提琴与大钢琴共鸣音乐厅，听懂古典二重奏的对话感",
+      "author": "乐谱翻页手",
+      "avatar_color": "#6C3483",
+      "duration_sec": 82,
+      "likes_display": "7.6万",
+      "comments_display": "1580",
+      "cover_url": "/covers/b_13.jpg",
+      "preview_summary": "在木质声学音乐厅舞台上，小提琴手与钢琴演奏者随着旋律交换眼神。视频通过分段对比拆解主旋律与伴奏声部的问答设计，让你不再觉得古典室内乐枯燥难懂，而是像听两位老友在灯光下娓娓交谈。",
+      "sample_comments": [
+        {
+          "user": "音乐厅常客",
+          "text": "这么一拆解终于听出两个声部在互相接话",
+          "likes": 548
+        },
+        {
+          "user": "爱听奏鸣曲",
+          "text": "大厅木墙反射的音色真的太润了",
+          "likes": 182
+        }
+      ]
+    },
+    {
+      "id": "b_14",
+      "pool": "balanced",
+      "category": "音乐艺术",
+      "sub_tag": "传统民乐",
+      "title": "古筝右手摇指与左手按滑音，如何弹出山泉流水般的层次",
+      "author": "江南听弦社",
+      "avatar_color": "#117A65",
+      "duration_sec": 73,
+      "likes_display": "10.9万",
+      "comments_display": "2380",
+      "cover_url": "/covers/b_14.jpg",
+      "preview_summary": "近景特写演奏者指尖戴着玳瑁义甲在二十一根丝弦上翻飞，细腻展示左手按弦揉弦带来的微音高变化。同一句乐段在加揉弦前后的对比演奏一放出来，马上听出传统中国民乐写意留白的独特韵味。",
+      "sample_comments": [
+        {
+          "user": "民乐真好听",
+          "text": "左手轻轻一按那个余韵一下子就出来了",
+          "likes": 830
+        },
+        {
+          "user": "想学古筝",
+          "text": "特写看得好清楚，发力全在指关节",
+          "likes": 274
+        }
+      ]
+    },
+    {
+      "id": "b_15",
+      "pool": "balanced",
+      "category": "音乐艺术",
+      "sub_tag": "乐器声学",
+      "title": "为什么大提琴被称作最贴近人声的乐器？近听共鸣箱震动",
+      "author": "木音共鸣室",
+      "avatar_color": "#935116",
+      "duration_sec": 66,
+      "likes_display": "8.1万",
+      "comments_display": "1720",
+      "cover_url": "/covers/b_15.jpg",
+      "preview_summary": "暖黄侧逆光照亮琴身弧线与松香粉尘，琴弓贴近C弦缓缓拉出饱满低音。视频用麦克风近场拾音结合频谱示意解释共鸣箱音孔与泛音列分布，原来正是这段宽广浑厚的中低频区恰好与人类歌喉完美重叠。",
+      "sample_comments": [
+        {
+          "user": "低音控报道",
+          "text": "拉响最低那根弦的时候感觉胸腔都在跟着震",
+          "likes": 612
+        },
+        {
+          "user": "夜听精选",
+          "text": "光影太有质感了，适合睡前戴耳机听",
+          "likes": 205
+        }
+      ]
+    },
+    {
+      "id": "b_16",
+      "pool": "balanced",
+      "category": "美食手工",
+      "sub_tag": "地方手艺",
+      "title": "一碗热腾腾的手工牛肉汤面，慢火熬汤和揉面缺一不可",
+      "author": "人间灶火记",
+      "avatar_color": "#D35400",
+      "duration_sec": 78,
+      "likes_display": "12.7万",
+      "comments_display": "2690",
+      "cover_url": "/covers/b_16.jpg",
+      "preview_summary": "天蒙蒙亮的后厨案板上，面团经过反复压揉与静置醒发变得光滑如绸，老师傅顺着纹理切成筋道手擀面下进滚沸骨汤。出锅铺满慢炖大块牛腩与翠绿葱花，汤色浓郁、面条爽滑弹牙，朴素一碗里全是功夫。",
+      "sample_comments": [
+        {
+          "user": "碳水狂热粉",
+          "text": "半夜刷到这碗热汤牛肉面我真扛不住",
+          "likes": 945
+        },
+        {
+          "user": "面条爱好者",
+          "text": "醒面三次和熬高汤确实决定口感",
+          "likes": 310
+        }
+      ]
+    },
+    {
+      "id": "b_17",
+      "pool": "balanced",
+      "category": "美食手工",
+      "sub_tag": "陶瓷手作",
+      "title": "拉坯定型全靠手心触感，带你完整看一只手工陶罐的诞生",
+      "author": "窑火手作坊",
+      "avatar_color": "#16A085",
+      "duration_sec": 89,
+      "likes_display": "11.4万",
+      "comments_display": "2410",
+      "cover_url": "/covers/b_17.jpg",
+      "preview_summary": "拉坯机匀速转动，制陶师双掌沾水轻托起湿润红陶泥，指尖微调角度便拉出饱满温润的罐身弧线。视频记录阴干修坯、刻划暗纹、挂釉入窑高温烧制的细腻步骤，让一块普通泥土在手中逐渐长出器物呼吸感。",
+      "sample_comments": [
+        {
+          "user": "手工艺真治愈",
+          "text": "看着泥巴在手里慢慢长成罐子太舒压了",
+          "likes": 864
+        },
+        {
+          "user": "爱喝茶的猫",
+          "text": "这朴素的陶土肌理越看越有味道",
+          "likes": 287
+        }
+      ]
+    },
+    {
+      "id": "b_18",
+      "pool": "balanced",
+      "category": "美食手工",
+      "sub_tag": "木作匠心",
+      "title": "不用一滴白胶水的全榫卯黑胡桃木盒，听推刨削木花的脆响",
+      "author": "刨花木工社",
+      "avatar_color": "#784212",
+      "duration_sec": 71,
+      "likes_display": "9.8万",
+      "comments_display": "1980",
+      "cover_url": "/covers/b_18.jpg",
+      "preview_summary": "木工台钳夹稳一块纹理深沉的黑胡桃木，钢刨顺着木纹稳稳推过，卷出半透明如蝉翼的长条木花。随后用凿子精准开出燕尾榫槽，两块木板轻敲咬合严丝合缝，原生态白噪音般的木工作业声音让人不知不觉看完。",
+      "sample_comments": [
+        {
+          "user": "声音极度舒适",
+          "text": "推刨划过去那声“沙”听十遍都不腻",
+          "likes": 732
+        },
+        {
+          "user": "木头控",
+          "text": "严丝合缝合上去的时候真的有强迫症快感",
+          "likes": 246
+        }
+      ]
+    },
+    {
+      "id": "b_19",
+      "pool": "balanced",
+      "category": "体育运动",
+      "sub_tag": "攀岩技巧",
+      "title": "户外天然石灰岩壁怎么找发力点？拆解攀岩重心与踩点逻辑",
+      "author": "岩壁路线图",
+      "avatar_color": "#2E86C1",
+      "duration_sec": 67,
+      "likes_display": "7.3万",
+      "comments_display": "1540",
+      "cover_url": "/covers/b_19.jpg",
+      "preview_summary": "面对纹理粗糙的垂直天然石灰岩壁，很多新手全靠上肢死拉导致力竭。攀岩教练在真实岩点上逐一示范侧身贴壁、足尖精准踩点以及髋部重心转移，教你用下肢推蹬省下一半握力轻松完成高难度横移。",
+      "sample_comments": [
+        {
+          "user": "抱石新手",
+          "text": "难怪每次爬完小臂酸得要命，原来没用腿发力",
+          "likes": 528
+        },
+        {
+          "user": "户外运动社",
+          "text": "石灰岩壁天然支点拍得真清楚",
+          "likes": 176
+        }
+      ]
+    },
+    {
+      "id": "b_20",
+      "pool": "balanced",
+      "category": "体育运动",
+      "sub_tag": "公路骑行",
+      "title": "业余骑行连续爬坡两千米如何分配体能？踏频与呼吸节奏课",
+      "author": "山路破风者",
+      "avatar_color": "#1F618D",
+      "duration_sec": 74,
+      "likes_display": "8.6万",
+      "comments_display": "1830",
+      "cover_url": "/covers/b_20.jpg",
+      "preview_summary": "清晨盘山公路云雾未散，骑行者沿缓坡稳步攀升。视频结合实测心率区间，说明为什么长时间爬坡切忌一上来就大齿比摇车猛冲，保持80左右高踏频、控制有氧心率窗口并适时补水，反而能越骑越稳越省力。",
+      "sample_comments": [
+        {
+          "user": "周末骑行党",
+          "text": "上周爬坡就是前面冲太猛后半段直接拉爆",
+          "likes": 625
+        },
+        {
+          "user": "山地转公路",
+          "text": "高踏频确实更保护膝盖和体能",
+          "likes": 208
+        }
+      ]
+    },
+    {
+      "id": "b_21",
+      "pool": "balanced",
+      "category": "体育运动",
+      "sub_tag": "游泳教学",
+      "title": "水下视角慢放拆解自由泳高肘抱水，改掉滑而不走水的毛病",
+      "author": "泳池水下眼",
+      "avatar_color": "#17A589",
+      "duration_sec": 62,
+      "likes_display": "10.2万",
+      "comments_display": "2210",
+      "cover_url": "/covers/b_21.jpg",
+      "preview_summary": "阳光穿透清澈泳池水面形成流动光斑，水下高清机位把运动员划臂轨迹拍得一清二楚。逐帧对比“直接下压漏水”与“屈肘抱水向后推水”两个常见误区，配合呼气转头节奏提示，帮业余泳者一次游得更远更轻松。",
+      "sample_comments": [
+        {
+          "user": "蛙泳改自由泳",
+          "text": "水下视角比岸上教练喊半天直观十倍",
+          "likes": 780
+        },
+        {
+          "user": "游完一千米",
+          "text": "原来我手臂一直压得太直难怪走不动",
+          "likes": 259
+        }
+      ]
+    },
+    {
+      "id": "b_22",
+      "pool": "balanced",
+      "category": "影视纪实",
+      "sub_tag": "幕后摄影",
+      "title": "荒漠纪录片摄制组跟拍：日落黄金二十分钟怎么完成移动调度",
+      "author": "移动摄影机",
+      "avatar_color": "#B9770E",
+      "duration_sec": 93,
+      "likes_display": "8.4万",
+      "comments_display": "1740",
+      "cover_url": "/covers/b_22.jpg",
+      "preview_summary": "戈壁沙丘在落日余晖里拉出长长剪影，摄影师背着承重背心、架着三轴稳定器在松软沙地上奔跑追拍驼队。幕后短片真实还原户外低温大风下的设备防沙、逆光测光和抢抓天色窗口过程，展现自然纪实影像的来之不易。",
+      "sample_comments": [
+        {
+          "user": "纪录片粉",
+          "text": "成片短短五秒镜头背后全是沙地狂奔啊",
+          "likes": 642
+        },
+        {
+          "user": "摄影专业学生",
+          "text": "黄金时间抢光太真实了，背着稳定器真累",
+          "likes": 211
+        }
+      ]
+    },
+    {
+      "id": "b_23",
+      "pool": "balanced",
+      "category": "影视纪实",
+      "sub_tag": "行业纪实",
+      "title": "跟拍晨雾渔港早班出海船，真实记录风浪里一天的劳作与收获",
+      "author": "海岸线记录簿",
+      "avatar_color": "#34495E",
+      "duration_sec": 119,
+      "likes_display": "11.1万",
+      "comments_display": "2430",
+      "cover_url": "/covers/b_23.jpg",
+      "preview_summary": "凌晨四点半的海港还笼罩在灰蓝薄雾中，老渔船拉响低沉汽笛缓缓驶出防波堤。短片不加滤镜地记录船员检查渔网、分拣渔获、颠簸甲板上喝热粥的质朴时刻，平实客观的镜头里透着海洋讨生活人的坚韧。",
+      "sample_comments": [
+        {
+          "user": "喜欢看真实现实",
+          "text": "没有多余旁白反而特别有力量",
+          "likes": 836
+        },
+        {
+          "user": "海边长大的人",
+          "text": "清晨渔港的雾气和柴油味仿佛能闻到",
+          "likes": 274
+        }
+      ]
+    },
+    {
+      "id": "b_24",
+      "pool": "balanced",
+      "category": "影视纪实",
+      "sub_tag": "手艺人物",
+      "title": "记录老街最后一位机械表匠，放大镜下让停摆五十年的机芯重生",
+      "author": "巷弄钟表匠",
+      "avatar_color": "#7D6608",
+      "duration_sec": 108,
+      "likes_display": "12.5万",
+      "comments_display": "2780",
+      "cover_url": "/covers/b_24.jpg",
+      "preview_summary": "窄小昏黄的修表铺子里摆满发黄的工具盒，八十岁老师傅戴着单眼放大镜屏住呼吸夹起比芝麻还小的游丝零件。从拆洗锈蚀发条到校准摆轮节拍，直到指针重新“滴答”走动，短片安静留住了一门即将远去的手艺时间。",
+      "sample_comments": [
+        {
+          "user": "机械表爱好者",
+          "text": "听见摆轮重新走起来的声音莫名好感动",
+          "likes": 980
+        },
+        {
+          "user": "慢纪录片控",
+          "text": "把老人专注的皱纹和微小齿轮拍得太动人了",
+          "likes": 329
+        }
+      ]
+    }
+  ]
+}

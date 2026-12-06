@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#111216" />
+  <title>探索模式交互体验研究</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- Step 1: 知情同意与说明 -->
+    <section id="step-intro" class="screen active" aria-label="实验说明与知情同意">
+      <div class="scroll-page">
+        <div class="badge-pill">人机交互课程研究 · 匿名实验</div>
+        <h1 class="page-title">短视频“探索模式”体验研究</h1>
+        <p class="lead-text">
+          您好！本研究旨在了解不同“探索模式”页面形态与内容呈现方式下的短视频浏览体验。
+        </p>
+
+        <div class="info-card">
+          <h2>体验流程（约 8–10 分钟）</h2>
+          <ol class="step-list">
+            <li><strong>填写简短基本信息</strong>：包含平时刷短视频习惯与最常看的 1–3 类内容（约 1 分钟）。</li>
+            <li><strong>依次体验 3 个探索版本</strong>：您将分别体验「版本一」「版本二」「版本三」，并在每轮结束后填写 5 道简短评分。</li>
+            <li><strong>提交到收集表</strong>：最后选出排序并点击提交按钮，跳转至飞书收集表确认提交（数据会自动填好）。</li>
+          </ol>
+        </div>
+
+        <div class="info-card">
+          <h2>隐私声明与退出提示</h2>
+          <ul class="bullet-list">
+            <li>全程<strong>完全匿名</strong>，不收集姓名、手机号或任何真实平台账号信息，数据仅用于学术课程分析。</li>
+            <li>实验中所有浏览、点赞与点击均为模拟“探索模式”，<strong>不会影响您真实短视频账号的主推荐偏好</strong>。</li>
+            <li>浏览任何一版时，如果觉得实在刷不下去，您都可以<strong>随时点击右上角「切回正常推荐」</strong>提前结束该轮并评分，无需勉强。</li>
+          </ul>
+        </div>
+
+        <label class="consent-row" for="consent-checkbox">
+          <input type="checkbox" id="consent-checkbox" />
+          <span>我已阅读并了解以上说明，自愿参加本次匿名体验研究</span>
+        </label>
+
+        <div id="intro-error" class="error-banner hidden" role="alert"></div>
+
+        <button id="btn-start" class="btn-primary" type="button" disabled>
+          开始参与
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: 前置信息 -->
+    <section id="step-presurvey" class="screen" aria-label="前置信息问卷">
+      <div class="scroll-page">
+        <div class="step-tag">第 1 步 · 前置信息</div>
+        <h1 class="page-title">请先告诉我们您的日常浏览习惯</h1>
+
+        <div class="form-group">
+          <div class="form-label">1. 您的性别</div>
+          <div class="chip-grid" data-field="gender">
+            <button type="button" class="chip" data-value="男">男</button>
+            <button type="button" class="chip" data-value="女">女</button>
+            <button type="button" class="chip" data-value="其他/不愿透露">其他/不愿透露</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">2. 您目前的年级 / 身份</div>
+          <div class="chip-grid" data-field="grade_role">
+            <button type="button" class="chip" data-value="大一">大一</button>
+            <button type="button" class="chip" data-value="大二">大二</button>
+            <button type="button" class="chip" data-value="大三">大三</button>
+            <button type="button" class="chip" data-value="大四">大四</button>
+            <button type="button" class="chip" data-value="研究生">研究生</button>
+            <button type="button" class="chip" data-value="其他">其他</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">3. 平均每天刷短视频的时长</div>
+          <div class="chip-grid" data-field="daily_hours">
+            <button type="button" class="chip" data-value="<1小时">&lt;1小时</button>
+            <button type="button" class="chip" data-value="1-2小时">1-2小时</button>
+            <button type="button" class="chip" data-value="2-4小时">2-4小时</button>
+            <button type="button" class="chip" data-value=">4小时">&gt;4小时</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">4. 您是否曾尝试关闭过平台的“个性化推荐”功能？</div>
+          <div class="chip-grid" data-field="ever_disabled_rec">
+            <button type="button" class="chip" data-value="是">是，关闭过</button>
+            <button type="button" class="chip" data-value="否">否，没关过</button>
+            <button type="button" class="chip" data-value="不清楚">不清楚</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label-row">
+            <span class="form-label">5. 您平时最常刷的 1–3 类内容</span>
+            <span id="fav-counter" class="fav-counter">已选 0 / 3</span>
+          </div>
+          <p class="form-hint">请结合日常习惯勾选最常看的内容领域（至少 1 项，最多 3 项）</p>
+          <div id="baseline-categories" class="chip-grid wrap-chips"></div>
+        </div>
+
+        <div id="presurvey-error" class="error-banner hidden" role="alert"></div>
+
+        <button id="btn-presurvey-next" class="btn-primary" type="button">
+          进入版本一体验
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 3: 三轮探索体验 -->
+    <section id="step-feed" class="screen feed-screen" aria-label="探索模式体验">
+      <header class="feed-header">
+        <div class="feed-header-top">
+          <nav class="feed-tabs" aria-label="模拟导航">
+            <button type="button" class="tab-muted" data-tab="recommend">推荐</button>
+            <button type="button" class="tab-muted" data-tab="follow">关注</button>
+            <span class="tab-active" id="feed-version-label">探索 · 版本一</span>
+          </nav>
+          <button id="btn-early-exit" class="btn-exit-early" type="button">
+            切回正常推荐
+          </button>
+        </div>
+        <div class="feed-header-sub">
+          <span class="notice-text">当前探索浏览不计入主推荐偏好</span>
+          <span class="timer-pill" id="feed-timer">00:00</span>
+        </div>
+      </header>
+
+      <div id="feed-toast" class="toast hidden" role="status"></div>
+
+      <!-- Single-column full-screen stage (Version A) -->
+      <div id="single-view" class="single-view hidden">
+        <div id="single-stage" class="single-stage">
+          <img id="single-cover" class="single-cover" src="" alt="视频画面" />
+          <div class="single-scrim-top"></div>
+          <div class="single-scrim-bottom"></div>
+
+          <div class="single-top-meta">
+            <span id="single-index-pill" class="index-pill">1 / 24</span>
+            <span id="single-play-state" class="play-badge hidden">已暂停 · 点击继续</span>
+          </div>
+
+          <div id="single-pause-icon" class="center-pause-icon hidden" aria-hidden="true">▶</div>
+
+          <div class="single-info">
+            <div class="single-author-row">
+              <span id="single-avatar" class="avatar-dot"></span>
+              <span id="single-author" class="author-name"></span>
+            </div>
+            <h2 id="single-title" class="single-title"></h2>
+            <div id="single-summary-card" class="summary-card">
+              <p id="single-summary-text" class="summary-text clamped"></p>
+              <button id="btn-toggle-summary" class="summary-toggle" type="button">展开简介</button>
+            </div>
+          </div>
+
+          <div class="single-actions">
+            <button id="btn-single-like" class="rail-btn" type="button" aria-label="点赞">
+              <span class="rail-icon">♥</span>
+              <span id="single-likes-count" class="rail-label">0</span>
+            </button>
+            <button id="btn-single-fav" class="rail-btn" type="button" aria-label="收藏">
+              <span class="rail-icon">★</span>
+              <span class="rail-label">收藏</span>
+            </button>
+            <button id="btn-single-comments" class="rail-btn" type="button" aria-label="评论">
+              <span class="rail-icon">💬</span>
+              <span id="single-comments-count" class="rail-label">0</span>
+            </button>
+            <div class="rail-nav-group">
+              <button id="btn-single-prev" class="rail-nav-btn" type="button" aria-label="上一条" title="上一条">▲</button>
+              <button id="btn-single-next" class="rail-nav-btn" type="button" aria-label="下一条" title="下一条">▼</button>
+            </div>
+          </div>
+
+          <div class="playback-bar-wrap">
+            <div class="playback-time" id="single-playback-time">00:00 / 00:35</div>
+            <div class="playback-track">
+              <div id="single-playback-fill" class="playback-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="single-comments-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="视频详情与评论">
+          <div class="drawer-sheet">
+            <div class="drawer-header">
+              <span id="drawer-title">内容简介与热门评论</span>
+              <button id="btn-close-drawer" class="drawer-close" type="button" aria-label="关闭">✕</button>
+            </div>
+            <div class="drawer-body">
+              <div id="drawer-summary" class="drawer-summary-box"></div>
+              <div class="comments-heading">热门评论</div>
+              <div id="drawer-comments-list" class="comments-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual-column grid feed (Version B & C) -->
+      <div id="dual-view" class="dual-view hidden">
+        <div id="dual-scroll" class="dual-scroll">
+          <div id="dual-grid" class="dual-grid"></div>
+        </div>
+      </div>
+
+      <button id="btn-finish-round" class="finish-pill hidden" type="button">
+        已完成本轮浏览，去评分 →
+      </button>
+
+      <!-- Dual-column card detail modal -->
+      <div id="detail-modal" class="detail-modal hidden" role="dialog" aria-modal="true" aria-label="视频详情">
+        <div class="detail-topbar">
+          <button id="btn-detail-back" class="btn-back" type="button">← 返回</button>
+          <div class="detail-author-chip">
+            <span id="detail-avatar" class="avatar-dot"></span>
+            <span id="detail-author" class="author-name"></span>
+          </div>
+          <span id="detail-playback-time" class="detail-time-label">00:00 / 00:35</span>
+        </div>
+
+        <div class="detail-scroll">
+          <div id="detail-stage" class="detail-stage">
+            <img id="detail-cover" class="detail-cover" src="" alt="视频画面" />
+            <div id="detail-pause-icon" class="center-pause-icon hidden" aria-hidden="true">▶</div>
+            <div class="playback-track detail-track">
+              <div id="detail-playback-fill" class="playback-fill"></div>
+            </div>
+          </div>
+
+          <div class="detail-content">
+            <h2 id="detail-title" class="detail-title"></h2>
+            <p id="detail-summary" class="detail-summary"></p>
+
+            <div class="detail-action-row">
+              <button id="btn-detail-like" class="action-pill" type="button">
+                <span>♥</span> <span id="detail-like-label">点赞</span>
+              </button>
+              <button id="btn-detail-fav" class="action-pill" type="button">
+                <span>★</span> <span id="detail-fav-label">收藏</span>
+              </button>
+            </div>
+
+            <div class="detail-comments-section">
+              <div id="detail-comments-heading" class="comments-heading">热门评论</div>
+              <div id="detail-comments-list" class="comments-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-bottom-bar">
+          <button id="btn-detail-bottom-back" class="btn-secondary-full" type="button">返回列表继续挑选</button>
+        </div>
+      </div>
+
+      <!-- Early exit confirmation modal -->
+      <div id="exit-confirm-modal" class="confirm-backdrop hidden" role="dialog" aria-modal="true" aria-label="确认切回正常推荐">
+        <div class="confirm-dialog">
+          <h3 class="confirm-title">觉得这版刷不下去，要提前切回正常推荐吗？</h3>
+          <p class="confirm-desc">
+            确认后将结束本轮探索，并请您根据刚才的真实感受为这一版打分。
+          </p>
+          <div class="confirm-actions">
+            <button id="btn-exit-cancel" class="btn-ghost" type="button">继续刷这版</button>
+            <button id="btn-exit-confirm" class="btn-danger" type="button">确认切回正常推荐</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: 每轮主观评分 -->
+    <section id="step-rating" class="screen" aria-label="本轮体验评分">
+      <div class="scroll-page">
+        <div id="rating-round-tag" class="step-tag">第 1 / 3 轮评分</div>
+        <h1 id="rating-title" class="page-title">请为「版本一」的体验评分</h1>
+        <p id="rating-early-note" class="notice-banner hidden">
+          您已提前切出本版探索，请按照刚才的真实感受如实评分（觉得不好刷可按实际给出低分）。
+        </p>
+
+        <div id="rating-questions" class="rating-list"></div>
+
+        <div id="rating-error" class="error-banner hidden" role="alert"></div>
+
+        <button id="btn-rating-next" class="btn-primary" type="button">
+          继续体验下一版本
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 5: 最终排序与开放反馈 -->
+    <section id="step-final" class="screen" aria-label="最终排序与反馈">
+      <div class="scroll-page">
+        <div class="step-tag">最后一步 · 综合对比</div>
+        <h1 class="page-title">请为三个版本排出您的喜好顺序</h1>
+        <p class="lead-text">请分别为第 1 名、第 2 名、第 3 名选择不同的版本。</p>
+
+        <div class="ranking-card">
+          <div class="rank-row" data-rank="rank_1">
+            <div class="rank-label">第 1 名（最喜欢）</div>
+            <div class="rank-btns">
+              <button type="button" class="rank-btn" data-val="版本一">版本一</button>
+              <button type="button" class="rank-btn" data-val="版本二">版本二</button>
+              <button type="button" class="rank-btn" data-val="版本三">版本三</button>
+            </div>
+          </div>
+          <div class="rank-row" data-rank="rank_2">
+            <div class="rank-label">第 2 名（其次）</div>
+            <div class="rank-btns">
+              <button type="button" class="rank-btn" data-val="版本一">版本一</button>
+              <button type="button" class="rank-btn" data-val="版本二">版本二</button>
+              <button type="button" class="rank-btn" data-val="版本三">版本三</button>
+            </div>
+          </div>
+          <div class="rank-row" data-rank="rank_3">
+            <div class="rank-label">第 3 名（最不喜欢）</div>
+            <div class="rank-btns">
+              <button type="button" class="rank-btn" data-val="版本一">版本一</button>
+              <button type="button" class="rank-btn" data-val="版本二">版本二</button>
+              <button type="button" class="rank-btn" data-val="版本三">版本三</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="open-feedback">开放反馈（选填）</label>
+          <textarea
+            id="open-feedback"
+            class="feedback-textarea"
+            rows="4"
+            maxlength="200"
+            placeholder="可选：您觉得三个版本各自有什么亮点或让人烦躁的地方？为什么最喜欢或最不喜欢某一版？"
+          ></textarea>
+        </div>
+
+        <div id="final-error" class="error-banner hidden" role="alert"></div>
+
+        <button id="btn-final-submit" class="btn-primary" type="button">
+          生成数据并前往提交
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 6: 完成并跳转飞书收集表 -->
+    <section id="step-done" class="screen" aria-label="前往飞书提交">
+      <div class="scroll-page done-page">
+        <div class="done-icon" aria-hidden="true">✓</div>
+        <h1 class="page-title">体验已完成，还差最后一步提交！</h1>
+        <div class="receipt-pill">
+          匿名回执编号：<strong id="done-receipt-id">--</strong>
+        </div>
+
+        <div class="feishu-handoff-card">
+          <h2>请点击下方按钮提交至飞书收集表</h2>
+          <p>
+            跳转后您的「回执编号」「实验数据」与「开放反馈」均已<strong>自动填好</strong>，无需手动粘贴或修改，直接点击飞书页面底部的<strong>【提交】</strong>即可完成全部参与。
+          </p>
+          <a id="btn-open-feishu" class="btn-primary btn-primary-link" href="#" target="_self">
+            打开飞书表单并提交（已自动填好）
+          </a>
+        </div>
+
+        <details class="feishu-manual-box">
+          <summary>如遇自动跳转异常，点此复制实验数据手动提交</summary>
+          <div class="feishu-manual-inner">
+            <p class="form-hint">若飞书表单未自动填好，可点击下方按钮复制后粘贴到“实验数据”栏，或直接微信发给研究人员：</p>
+            <textarea id="done-data-text" class="receipt-textarea" readonly rows="4"></textarea>
+            <button id="btn-copy-feishu-data" class="btn-secondary-full" type="button">一键复制实验数据</button>
+          </div>
+        </details>
+
+        <p class="muted-note">本实验不会对您的真实短视频账号推荐偏好产生任何影响。</p>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
