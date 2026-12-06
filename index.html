@@ -3,12 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#111216" />
+  <meta name="theme-color" content="#0a0b0f" />
   <title>探索模式交互体验研究</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <div id="app" class="app-shell">
+
+    <!-- Global Resume Banner & Toast -->
+    <div id="resume-banner" class="resume-banner hidden" role="status">
+      <span class="resume-banner-text">已为您恢复上次体验进度</span>
+      <div class="resume-banner-actions">
+        <button id="btn-resume-restart" class="resume-link" type="button">重新开始</button>
+        <button id="btn-resume-dismiss" class="resume-dismiss" type="button" aria-label="关闭提示">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="feed-toast" class="toast hidden" role="status" aria-live="polite"></div>
 
     <!-- Step 1: 知情同意与说明 -->
     <section id="step-intro" class="screen active" aria-label="实验说明与知情同意">
@@ -20,11 +33,11 @@
         </p>
 
         <div class="info-card">
-          <h2>体验流程（约 8–10 分钟）</h2>
+          <h2>体验流程（约 6–8 分钟）</h2>
           <ol class="step-list">
             <li><strong>填写简短基本信息</strong>：包含平时刷短视频习惯与最常看的 1–3 类内容（约 1 分钟）。</li>
-            <li><strong>依次体验 3 个探索版本</strong>：您将分别体验「版本一」「版本二」「版本三」，并在每轮结束后填写 5 道简短评分。</li>
-            <li><strong>提交到收集表</strong>：最后选出排序并点击提交按钮，跳转至飞书收集表确认提交（数据会自动填好）。</li>
+            <li><strong>依次体验 3 个探索版本</strong>：您将分别体验「版本一」「版本二」「版本三」（均为真实可播短视频，含声音），并在每轮结束后填写 5 道简短评分。</li>
+            <li id="intro-step-3-static"><strong>提交到收集表</strong>：最后选出排序并点击提交按钮，跳转至飞书收集表确认提交（数据会自动填好）。</li>
           </ol>
         </div>
 
@@ -115,7 +128,7 @@
 
     <!-- Step 3: 三轮探索体验 -->
     <section id="step-feed" class="screen feed-screen" aria-label="探索模式体验">
-      <header class="feed-header">
+      <header id="feed-header" class="feed-header">
         <div class="feed-header-top">
           <nav class="feed-tabs" aria-label="模拟导航">
             <button type="button" class="tab-muted" data-tab="recommend">推荐</button>
@@ -127,71 +140,41 @@
           </button>
         </div>
         <div class="feed-header-sub">
-          <span class="notice-text">当前探索浏览不计入主推荐偏好</span>
-          <span class="timer-pill" id="feed-timer">00:00</span>
+          <span class="notice-pill">
+            <span>探索不计入主偏好</span>
+            <span class="notice-dot" aria-hidden="true">·</span>
+            <span class="timer-text" id="feed-timer">00:00</span>
+          </span>
         </div>
       </header>
 
-      <div id="feed-toast" class="toast hidden" role="status"></div>
-
-      <!-- Single-column full-screen stage (Version A) -->
+      <!-- Single-column full-screen Douyin feed (Version A) -->
       <div id="single-view" class="single-view hidden">
-        <div id="single-stage" class="single-stage">
-          <img id="single-cover" class="single-cover" src="" alt="视频画面" />
-          <div class="single-scrim-top"></div>
-          <div class="single-scrim-bottom"></div>
+        <div id="single-scroller" class="single-scroller" aria-label="全屏视频流"></div>
 
-          <div class="single-top-meta">
-            <span id="single-index-pill" class="index-pill">1 / 24</span>
-            <span id="single-play-state" class="play-badge hidden">已暂停 · 点击继续</span>
-          </div>
+        <button id="btn-single-audio-unlock" class="audio-unlock-pill hidden" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span>点击开启声音</span>
+        </button>
 
-          <div id="single-pause-icon" class="center-pause-icon hidden" aria-hidden="true">▶</div>
-
-          <div class="single-info">
-            <div class="single-author-row">
-              <span id="single-avatar" class="avatar-dot"></span>
-              <span id="single-author" class="author-name"></span>
-            </div>
-            <h2 id="single-title" class="single-title"></h2>
-            <div id="single-summary-card" class="summary-card">
-              <p id="single-summary-text" class="summary-text clamped"></p>
-              <button id="btn-toggle-summary" class="summary-toggle" type="button">展开简介</button>
-            </div>
-          </div>
-
-          <div class="single-actions">
-            <button id="btn-single-like" class="rail-btn" type="button" aria-label="点赞">
-              <span class="rail-icon">♥</span>
-              <span id="single-likes-count" class="rail-label">0</span>
-            </button>
-            <button id="btn-single-fav" class="rail-btn" type="button" aria-label="收藏">
-              <span class="rail-icon">★</span>
-              <span class="rail-label">收藏</span>
-            </button>
-            <button id="btn-single-comments" class="rail-btn" type="button" aria-label="评论">
-              <span class="rail-icon">💬</span>
-              <span id="single-comments-count" class="rail-label">0</span>
-            </button>
-            <div class="rail-nav-group">
-              <button id="btn-single-prev" class="rail-nav-btn" type="button" aria-label="上一条" title="上一条">▲</button>
-              <button id="btn-single-next" class="rail-nav-btn" type="button" aria-label="下一条" title="下一条">▼</button>
-            </div>
-          </div>
-
-          <div class="playback-bar-wrap">
-            <div class="playback-time" id="single-playback-time">00:00 / 00:35</div>
-            <div class="playback-track">
-              <div id="single-playback-fill" class="playback-fill"></div>
-            </div>
-          </div>
+        <div class="desktop-slide-nav" aria-label="桌面端切集按钮">
+          <button id="btn-single-prev" class="desktop-nav-btn" type="button" aria-label="上一条" title="上一条">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+          <button id="btn-single-next" class="desktop-nav-btn" type="button" aria-label="下一条" title="下一条">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
         </div>
 
-        <div id="single-comments-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="视频详情与评论">
+        <!-- Comments & summary drawer for Version A -->
+        <div id="single-comments-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="视频简介与评论">
           <div class="drawer-sheet">
+            <div class="drawer-handle" aria-hidden="true"></div>
             <div class="drawer-header">
               <span id="drawer-title">内容简介与热门评论</span>
-              <button id="btn-close-drawer" class="drawer-close" type="button" aria-label="关闭">✕</button>
+              <button id="btn-close-drawer" class="drawer-close" type="button" aria-label="关闭">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
             </div>
             <div class="drawer-body">
               <div id="drawer-summary" class="drawer-summary-box"></div>
@@ -202,7 +185,7 @@
         </div>
       </div>
 
-      <!-- Dual-column grid feed (Version B & C) -->
+      <!-- Dual-column masonry feed (Version B & C) -->
       <div id="dual-view" class="dual-view hidden">
         <div id="dual-scroll" class="dual-scroll">
           <div id="dual-grid" class="dual-grid"></div>
@@ -210,26 +193,50 @@
       </div>
 
       <button id="btn-finish-round" class="finish-pill hidden" type="button">
-        已完成本轮浏览，去评分 →
+        <span>已完成本轮浏览，去评分</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </button>
 
-      <!-- Dual-column card detail modal -->
-      <div id="detail-modal" class="detail-modal hidden" role="dialog" aria-modal="true" aria-label="视频详情">
+      <!-- Dual-column full-screen real video detail modal -->
+      <div id="detail-modal" class="detail-modal hidden" role="dialog" aria-modal="true" aria-label="视频详情播放">
         <div class="detail-topbar">
-          <button id="btn-detail-back" class="btn-back" type="button">← 返回</button>
+          <button id="btn-detail-back" class="btn-back" type="button" aria-label="返回列表">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>返回</span>
+          </button>
           <div class="detail-author-chip">
             <span id="detail-avatar" class="avatar-dot"></span>
             <span id="detail-author" class="author-name"></span>
           </div>
-          <span id="detail-playback-time" class="detail-time-label">00:00 / 00:35</span>
+          <div class="detail-top-right">
+            <button id="btn-detail-mute" class="icon-circle-btn" type="button" aria-label="切换声音"></button>
+            <span id="detail-playback-time" class="detail-time-label">00:00 / 00:22</span>
+          </div>
         </div>
 
-        <div class="detail-scroll">
+        <div id="detail-scroll" class="detail-scroll">
           <div id="detail-stage" class="detail-stage">
-            <img id="detail-cover" class="detail-cover" src="" alt="视频画面" />
-            <div id="detail-pause-icon" class="center-pause-icon hidden" aria-hidden="true">▶</div>
-            <div class="playback-track detail-track">
-              <div id="detail-playback-fill" class="playback-fill"></div>
+            <img id="detail-backdrop" class="media-backdrop" src="" alt="" aria-hidden="true" />
+            <video id="detail-video" class="detail-video" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" x5-video-player-fullscreen="false" loop preload="auto"></video>
+            <div id="detail-spinner" class="video-spinner hidden" aria-hidden="true"></div>
+            <div id="detail-retry-overlay" class="video-retry-overlay hidden">
+              <button id="btn-detail-retry" class="video-retry-btn" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                <span>加载失败，点击重试</span>
+              </button>
+            </div>
+            <div id="detail-pause-icon" class="center-pause-icon hidden" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><polygon points="7,4 20,12 7,20"/></svg>
+            </div>
+            <div id="detail-heart-layer" class="heart-burst-layer" aria-hidden="true"></div>
+            <button id="btn-detail-audio-unlock" class="audio-unlock-pill hidden" type="button">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span>点击开启声音</span>
+            </button>
+            <div id="detail-progress-wrap" class="scrub-wrap detail-scrub">
+              <div class="scrub-track">
+                <div id="detail-playback-fill" class="scrub-fill"></div>
+              </div>
             </div>
           </div>
 
@@ -239,10 +246,12 @@
 
             <div class="detail-action-row">
               <button id="btn-detail-like" class="action-pill" type="button">
-                <span>♥</span> <span id="detail-like-label">点赞</span>
+                <span class="action-pill-icon" id="detail-like-icon"></span>
+                <span id="detail-like-label">点赞</span>
               </button>
               <button id="btn-detail-fav" class="action-pill" type="button">
-                <span>★</span> <span id="detail-fav-label">收藏</span>
+                <span class="action-pill-icon" id="detail-fav-icon"></span>
+                <span id="detail-fav-label">收藏</span>
               </button>
             </div>
 
@@ -332,12 +341,20 @@
             id="open-feedback"
             class="feedback-textarea"
             rows="4"
-            maxlength="200"
+            maxlength="2000"
             placeholder="可选：您觉得三个版本各自有什么亮点或让人烦躁的地方？为什么最喜欢或最不喜欢某一版？"
           ></textarea>
         </div>
 
         <div id="final-error" class="error-banner hidden" role="alert"></div>
+
+        <!-- Offline fallback receipt box (local server mode only) -->
+        <div id="offline-fallback" class="fallback-card hidden">
+          <h3>网络提交暂未成功（数据已保存在本地）</h3>
+          <p class="form-hint">您可点击下方重试提交；若网络仍不通，请复制离线回执码发给研究人员，实验数据不会丢失。</p>
+          <textarea id="offline-receipt-text" class="receipt-textarea" readonly rows="4"></textarea>
+          <button id="btn-copy-receipt" class="btn-secondary-full" type="button">复制离线回执码</button>
+        </div>
 
         <button id="btn-final-submit" class="btn-primary" type="button">
           生成数据并前往提交
@@ -345,16 +362,22 @@
       </div>
     </section>
 
-    <!-- Step 6: 完成并跳转飞书收集表 -->
-    <section id="step-done" class="screen" aria-label="前往飞书提交">
+    <!-- Step 6: 完成与提交 -->
+    <section id="step-done" class="screen" aria-label="实验完成">
       <div class="scroll-page done-page">
-        <div class="done-icon" aria-hidden="true">✓</div>
-        <h1 class="page-title">体验已完成，还差最后一步提交！</h1>
+        <div class="done-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h1 id="done-title" class="page-title">体验已完成，还差最后一步提交！</h1>
+        <p id="done-local-lead" class="lead-text hidden">
+          您的体验评分与排序结果已安全记录，本实验不会对您的真实短视频账号推荐偏好产生任何影响。
+        </p>
+
         <div class="receipt-pill">
           匿名回执编号：<strong id="done-receipt-id">--</strong>
         </div>
 
-        <div class="feishu-handoff-card">
+        <div id="feishu-handoff-card" class="feishu-handoff-card">
           <h2>请点击下方按钮提交至飞书收集表</h2>
           <p>
             跳转后您的「回执编号」「实验数据」与「开放反馈」均已<strong>自动填好</strong>，无需手动粘贴或修改，直接点击飞书页面底部的<strong>【提交】</strong>即可完成全部参与。
@@ -364,7 +387,7 @@
           </a>
         </div>
 
-        <details class="feishu-manual-box">
+        <details id="feishu-manual-box" class="feishu-manual-box">
           <summary>如遇自动跳转异常，点此复制实验数据手动提交</summary>
           <div class="feishu-manual-inner">
             <p class="form-hint">若飞书表单未自动填好，可点击下方按钮复制后粘贴到“实验数据”栏，或直接微信发给研究人员：</p>
@@ -373,7 +396,7 @@
           </div>
         </details>
 
-        <p class="muted-note">本实验不会对您的真实短视频账号推荐偏好产生任何影响。</p>
+        <p id="done-footer-note" class="muted-note">本实验不会对您的真实短视频账号推荐偏好产生任何影响。</p>
       </div>
     </section>
 
